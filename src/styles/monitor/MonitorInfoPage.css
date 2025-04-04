@@ -1,0 +1,80 @@
+.tree-detail-layout {
+    display: flex;
+    gap: 20px;
+}
+
+.tree-panel {
+    width: 40%;
+    background-color: #f5f6ff;
+    padding: 10px;
+    border-radius: 8px;
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.detail-panel {
+    width: 60%;
+    background-color: #f8f8f8;
+    padding: 10px;
+    border-radius: 8px;
+    max-height: 600px;
+    overflow-y: auto;
+    border-left: 1px solid #ccc;
+}
+
+.detail-panel table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.detail-panel th,
+.detail-panel td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+
+.toggle-btn {
+    width: 17px;
+    height: 17px;
+    padding: 0;
+    background: none;
+    border: none;
+    color: black;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    line-height: 1;
+}
+
+
+
+.tree-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    line-height: 1;
+    /*height: 17px;*/
+}
+
+
+.folder-icon {
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+}
+
+.node-label {
+    font-size: 14px;
+    display: inline-block;
+    vertical-align: middle;
+    white-space: nowrap;
+    /* ✅ 줄바꿈 방지 */
+    line-height: 16px;
+    /* 텍스트 높이 통일 */
+}

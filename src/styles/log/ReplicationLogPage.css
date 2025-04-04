@@ -1,0 +1,32 @@
+.replication-log-container {
+    width: 500px;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #f9f9f9;
+}
+
+h2 {
+    text-align: center;
+}
+
+.log-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+.log-list li {
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+}
+
+.log-list li:last-child {
+    border-bottom: none;
+}
+
+.error-message {
+    color: red;
+    text-align: center;
+    font-weight: bold;
+}

@@ -1,0 +1,106 @@
+import React, { useState } from "react";
+import "../styles/DashboardPage.css";
+import { FaCog, FaUser } from "react-icons/fa";
+import MegaMenu from "../components/MegaMenu"; // MegaMenu 추가
+
+import EntrySearchPage from "./entry/EntrySearchPage"; 
+import EntryAddPage from "./entry/EntryAddPage";
+import EntryModifyPage from "./entry/EntryModifyPage"; 
+import EntryDeletePage from "./entry/EntryDeletePage";
+import EntryCopyPage from "./entry/EntryCopyPage";
+import EntryMovePage from "./entry/EntryMovePage";
+
+import AddAttributePage from "./attribute/AddAttributePage";
+import ModifyAttributePage from "./attribute/ModifyAttributePage";
+import DeleteAttributePage from "./attribute/DeleteAttributePage";
+import SearchAttributePage from "./attribute/SearchAttributePage";
+
+import SchemaSearchPage from "./schema/SchemaSearchPage";
+import AllSchemaSearchPage from "./schema/AllSchemaSearchPage";
+import RegisterSchemaPage from "./schema/RegisterSchemaPage";
+import DeleteSchemaPage from "./schema/DeleteSchemaPage";
+
+import AccessLogPage from "./log/AccessLogPage";
+import AuditLogPage from "./log/AuditLogPage"; 
+import ErrorLogPage from "./log/ErrorLogPage";
+import ReplicationLogPage from "./log/ReplicationLogPage";
+
+import ServerStatusPage from "./monitor/ServerStatusPage";
+import MonitorInfoPage from "./monitor/MonitorInfoPage";
+
+import ExportLdifPage from "./etc/ExportLdifPage";
+import ImportLdifPage from "./etc/ImportLdifPage";
+
+const DashboardPage = () => {
+    const [showProfileMenu, setShowProfileMenu] = useState(false);
+    // const [currentPage, setCurrentPage] = useState(null);
+    const [currentPage, setCurrentPage] = useState("monitorInfo");
+
+    return (
+        <div className="dashboard-container">
+            {/* GNB (상단 네비게이션 바) */}
+            <div className="gnb">
+                <div className="gnb-left">
+                    <div className="logo-box">제품 이미지</div>
+                    <MegaMenu setCurrentPage={setCurrentPage} /> {/* ✅ 메뉴 클릭 시 페이지 변경 */}
+                </div>
+
+                {/* 우측 상단 프로필 */}
+                <div
+                    className="gnb-right profile-wrapper"
+                    onMouseEnter={() => setShowProfileMenu(true)}
+                    onMouseLeave={() => setShowProfileMenu(false)}
+                >
+                    <FaCog className="icon" />
+                    <FaUser className="icon profile-icon" />
+                    {showProfileMenu && (
+                        <div className="profile-menu">
+                            <button>마이 페이지</button>
+                            <button onClick={() => {
+                                localStorage.removeItem("token"); // ✅ JWT 삭제
+                                window.location.href = "/"; // ✅ 로그인 페이지로 이동
+                            }}>로그 아웃</button>
+                        </div>
+                    )}
+                </div>
+            </div>
+
+            {/* 메인 컨텐츠 영역 */}
+            <div className="main-content">
+                {currentPage === "entrySearch" && <EntrySearchPage />}
+                {currentPage === "entryAdd" && <EntryAddPage />}
+                {currentPage === "entryModify" && <EntryModifyPage />}
+                {currentPage === "entryDelete" && <EntryDeletePage />}
+                {currentPage === "entryCopy" && <EntryCopyPage />}
+                {currentPage === "entryMove" && <EntryMovePage />}
+                {currentPage === "addAttribute" && <AddAttributePage />}
+                {currentPage === "modifyAttribute" && <ModifyAttributePage />}
+                {currentPage === "deleteAttribute" && <DeleteAttributePage />}
+                {currentPage === "searchAttribute" && <SearchAttributePage />}
+                {currentPage === "schemaSearch" && <SchemaSearchPage />}
+                {currentPage === "allSchemaSearch" && <AllSchemaSearchPage />}
+                {currentPage === "schemaRegister" && <RegisterSchemaPage />}
+                {currentPage === "schemaDelete" && <DeleteSchemaPage />}
+                {currentPage === "accessLog" && <AccessLogPage />}
+                {currentPage === "auditLog" && <AuditLogPage />}
+                {currentPage === "errorLog" && <ErrorLogPage />}
+                {currentPage === "replicationLog" && <ReplicationLogPage />}
+                {currentPage === "serverStatus" && <ServerStatusPage />}
+                {currentPage === "monitorInfo" && <MonitorInfoPage />}
+                {currentPage === "exportLdif" && <ExportLdifPage />}
+                {currentPage === "importLdif" && <ImportLdifPage />}
+            </div>
+
+            {/* FNB (하단 푸터) */}
+            <div className="fnb">
+                <div className="company-logo">회사 로고</div>
+                <div className="company-info">
+                    <span>Copytightⓒ2025 DSMENTORING Co.,Ltd. All rights reserved</span>
+                    <span>13840 경기도 과천시 과천대로7나길 25 10층 | Tel. 02-26261-1530 | tech@dsmentoring.com</span>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default DashboardPage;

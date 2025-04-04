@@ -1,0 +1,42 @@
+/* 메가 메뉴 컨테이너 */
+.mega-menu {
+    display: flex;
+    gap: 25px;
+    position: relative;
+}
+
+/* 대주제 스타일 */
+.menu-item {
+    position: relative;
+    cursor: pointer;
+    font-weight: bold;
+    padding: 10px;
+    color: white;
+}
+
+/* 소주제 메뉴 (숨김) */
+.submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    width: 200px;
+    z-index: 1000;
+}
+
+/* 소주제 항목 스타일 */
+.submenu-item {
+    padding: 10px;
+    cursor: pointer;
+    color: black;
+    text-align: left;
+}
+
+.submenu-item:hover {
+    background: #f0f0f0;
+}

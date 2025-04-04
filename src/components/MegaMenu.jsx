@@ -1,0 +1,86 @@
+import React, { useState } from "react";
+import "../styles/MegaMenu.css";
+
+const MegaMenu = ({ setCurrentPage }) => { // ✅ setCurrentPage 받기
+    const [activeMenu, setActiveMenu] = useState(null);
+
+    const menuItems = [
+        {
+            id: "monitor", title: "모니터", subItems: [
+                { name: "서버 정보", page: "serverStatus" },
+                { name: "모니터 정보", page: "monitorInfo" }] },
+        {
+            id: "attribute", title: "어트리뷰트", subItems: [
+                { name: "어트리뷰트 추가", page: "addAttribute" },
+                { name: "어트리뷰트 수정", page: "modifyAttribute" },
+                { name: "어트리뷰트 삭제", page: "deleteAttribute" },
+                { name: "어트리뷰트 검색", page: "searchAttribute" }] },
+        {
+            id: "entry", title: "엔트리", subItems: [
+                { name: "엔트리 추가", page: "entryAdd" },
+                { name: "엔트리 복사", page: "entryCopy" },
+                { name: "엔트리 삭제", page: "entryDelete" },
+                { name: "엔트리 수정", page: "entryModify" },
+                { name: "엔트리 이동", page: "entryMove" },
+                { name: "엔트리 검색", page: "entrySearch" }
+            ]
+        },
+        {
+            id: "log", title: "로그", subItems: [
+                { name: "Access 로그", page: "accessLog" },
+                { name: "Audit 로그", page: "auditLog" },
+                { name: "Error 로그", page: "errorLog" },
+                { name: "Replication 로그", page: "replicationLog" }] },
+        {
+            id: "schema", title: "스키마", subItems: [
+                { name: "스키마 검색", page: "schemaSearch" },
+                { name: "모든 스키마 검색", page: "allSchemaSearch" },
+                { name: "스키마 등록", page: "schemaRegister" },
+                { name: "스키마 삭제", page: "schemaDelete" }] },
+        {
+            id: "etc", title: "기타", subItems: [
+                { name: "Export(내보내기)", page: "exportLdif" },
+                { name: "Import(가져오기)", page: "importLdif"}            
+        ] },
+    ];
+
+    const handleMenuHover = (id) => {
+        setActiveMenu(id);
+    };
+
+    return (
+        <div className="mega-menu">
+            {menuItems.map((menu) => (
+                <div
+                    key={menu.id}
+                    className="menu-item"
+                    onMouseEnter={() => handleMenuHover(menu.id)}
+                    onMouseLeave={() => handleMenuHover(null)}
+                >
+                    <span>{menu.title}</span>
+                    {activeMenu === menu.id && (
+                        <div className="submenu">
+                            {menu.subItems.map((sub, index) => (
+                                <div
+                                    key={index}
+                                    className="submenu-item"
+                                    onClick={() => {
+                                        if (typeof sub === "string") {
+                                            console.log(`${sub} 클릭됨`); // 기존 방식
+                                        } else {
+                                            setCurrentPage(sub.page); // ✅ 클릭 시 페이지 변경
+                                        }
+                                    }}
+                                >
+                                    {typeof sub === "string" ? sub : sub.name}
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </div>
+            ))}
+        </div>
+    );
+};
+
+export default MegaMenu;
