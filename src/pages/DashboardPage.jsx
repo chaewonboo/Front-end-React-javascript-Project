@@ -3,9 +3,9 @@ import "../styles/DashboardPage.css";
 import { FaCog, FaUser } from "react-icons/fa";
 import MegaMenu from "../components/MegaMenu"; // MegaMenu 추가
 
-import EntrySearchPage from "./entry/EntrySearchPage"; 
+import EntrySearchPage from "./entry/EntrySearchPage";
 import EntryAddPage from "./entry/EntryAddPage";
-import EntryModifyPage from "./entry/EntryModifyPage"; 
+import EntryModifyPage from "./entry/EntryModifyPage";
 import EntryDeletePage from "./entry/EntryDeletePage";
 import EntryCopyPage from "./entry/EntryCopyPage";
 import EntryMovePage from "./entry/EntryMovePage";
@@ -19,9 +19,12 @@ import SchemaSearchPage from "./schema/SchemaSearchPage";
 import AllSchemaSearchPage from "./schema/AllSchemaSearchPage";
 import RegisterSchemaPage from "./schema/RegisterSchemaPage";
 import DeleteSchemaPage from "./schema/DeleteSchemaPage";
+import AttributeTypeRegisterPage from "./schema/AttributeTypeRegisterPage";
+import AttributeTypeBatchRegisterPage from "./schema/AttributeTypeBatchRegisterPage";
+import AttributeTypeDeletePage from "./schema/AttributeTypeDeletePage";
 
 import AccessLogPage from "./log/AccessLogPage";
-import AuditLogPage from "./log/AuditLogPage"; 
+import AuditLogPage from "./log/AuditLogPage";
 import ErrorLogPage from "./log/ErrorLogPage";
 import ReplicationLogPage from "./log/ReplicationLogPage";
 
@@ -42,7 +45,7 @@ const DashboardPage = () => {
             <div className="gnb">
                 <div className="gnb-left">
                     <div className="logo-box">제품 이미지</div>
-                    <MegaMenu setCurrentPage={setCurrentPage} /> {/* ✅ 메뉴 클릭 시 페이지 변경 */}
+                    <MegaMenu setCurrentPage={setCurrentPage} /> {/* 메뉴 클릭 시 페이지 변경 */}
                 </div>
 
                 {/* 우측 상단 프로필 */}
@@ -57,8 +60,8 @@ const DashboardPage = () => {
                         <div className="profile-menu">
                             <button>마이 페이지</button>
                             <button onClick={() => {
-                                localStorage.removeItem("token"); // ✅ JWT 삭제
-                                window.location.href = "/"; // ✅ 로그인 페이지로 이동
+                                localStorage.removeItem("token"); // JWT 삭제
+                                window.location.href = "/"; // 로그인 페이지로 이동
                             }}>로그 아웃</button>
                         </div>
                     )}
@@ -81,6 +84,9 @@ const DashboardPage = () => {
                 {currentPage === "allSchemaSearch" && <AllSchemaSearchPage />}
                 {currentPage === "schemaRegister" && <RegisterSchemaPage />}
                 {currentPage === "schemaDelete" && <DeleteSchemaPage />}
+                {currentPage === "registerAttributeType" && <AttributeTypeRegisterPage />}
+                {currentPage === "attributeTypeBatchRegister" && <AttributeTypeBatchRegisterPage />}
+                {currentPage === "attributeTypeDelete" && <AttributeTypeDeletePage />}
                 {currentPage === "accessLog" && <AccessLogPage />}
                 {currentPage === "auditLog" && <AuditLogPage />}
                 {currentPage === "errorLog" && <ErrorLogPage />}
