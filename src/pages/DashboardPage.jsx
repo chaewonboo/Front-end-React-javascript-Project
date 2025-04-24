@@ -31,6 +31,12 @@ import ReplicationLogPage from "./log/ReplicationLogPage";
 import ServerStatusPage from "./monitor/ServerStatusPage";
 import MonitorInfoPage from "./monitor/MonitorInfoPage";
 
+import SyncSearchPage from "./sync/SyncSearchPage";
+import SyncInfoRegisterPage from "./sync/SyncInfoRegisterPage";
+import SyncMapRegisterPage from "./sync/SyncMapRegisterPage";
+import SyncExecutePage from "./sync/SyncExecutePage";
+import SyncConfigUpdatePage from "./sync/SyncConfigUpdatePage";
+
 import ExportLdifPage from "./etc/ExportLdifPage";
 import ImportLdifPage from "./etc/ImportLdifPage";
 
@@ -95,6 +101,11 @@ const DashboardPage = () => {
                 {currentPage === "monitorInfo" && <MonitorInfoPage />}
                 {currentPage === "exportLdif" && <ExportLdifPage />}
                 {currentPage === "importLdif" && <ImportLdifPage />}
+                {currentPage === "syncSearch" && <SyncSearchPage />}
+                {currentPage === "syncInfoRegister" && <SyncInfoRegisterPage />}
+                {currentPage === "syncMapRegister" && <SyncMapRegisterPage />}
+                {currentPage === "syncExecute" && <SyncExecutePage />}
+                {currentPage === "syncConfigUpdate" && <SyncConfigUpdatePage />}
             </div>
 
             {/* FNB (하단 푸터) */}

@@ -45,6 +45,15 @@ const MegaMenu = ({ setCurrentPage }) => { // setCurrentPage 받기
                 { name: "어트리뷰트 타입 삭제", page: "attributeTypeDelete" }]
         },
         {
+            id: "sync", title: "Sync", subItems: [
+                { name: "Sync 검색", page: "syncSearch" },
+                { name: "Sync 정보 등록", page: "syncInfoRegister" },
+                { name: "Sync 매핑 등록", page: "syncMapRegister" },
+                { name: "Sync 설정 수정", page: "syncConfigUpdate" },
+                { name: "Sync 실행", page: "syncExecute" }
+            ]
+        },
+        {
             id: "etc", title: "기타", subItems: [
                 { name: "Export(내보내기)", page: "exportLdif" },
                 { name: "Import(가져오기)", page: "importLdif" }
