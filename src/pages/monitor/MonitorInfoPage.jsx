@@ -3,9 +3,6 @@ import "../../styles/monitor/MonitorInfoPage.css";
 import { searchEntry } from "../../api/entryApi";
 import { CiCircleMinus, CiCirclePlus } from "react-icons/ci";
 import { FaPlusSquare, FaMinusSquare } from "react-icons/fa";
-import { IoIosCloseCircleOutline } from "react-icons/io";
-import { searchAttribute } from "../../api/attributeApi";
-import { addAttribute } from "../../api/attributeApi";
 
 // entries list를 받아 Tree 구조로 변환 함수
 const convertFlatListToTree = (entries) => {
@@ -77,16 +74,11 @@ const TreeNode = ({ node, nodeKey, depth = 0, onNodeClick, searchText, selectedD
     );
 };
 
-const MonitorInfoPage = () => {
+const MonitorInfoPage = ({ setShowAddModal, selectedDN, setSelectedDN }) => {
     const [treeData, setTreeData] = useState(null);
     const [loading, setLoading] = useState(true);
-    const [selectedDN, setSelectedDN] = useState(null);
     const [entryAttributes, setEntryAttributes] = useState(null);
     const [searchText, setSearchText] = useState("");
-    const [isModalOpen, setIsModalOpen] = useState(false);
-    const [availableAttributes, setAvailableAttributes] = useState([]);
-    const [selectedAttributes, setSelectedAttributes] = useState([]);
-    const [selectedAttribute, setSelectedAttribute] = useState("");
 
     useEffect(() => {
         const fetchData = async () => {
@@ -114,7 +106,7 @@ const MonitorInfoPage = () => {
     }, [searchText]);
 
     const handleNodeClick = async (dn) => {
-        setSelectedDN(dn);
+        setSelectedDN(dn); // DashboardPage에 선택한 DN 상태로 전달
         try {
             const requestData = {
                 searchBase: dn,
@@ -133,43 +125,6 @@ const MonitorInfoPage = () => {
         }
     };
 
-    const openModal = () => setIsModalOpen(true);
-    const closeModal = () => {
-        setIsModalOpen(false);
-        setSelectedAttribute("");
-        setSelectedAttributes([]);
-    };
-
-    useEffect(() => {
-        const fetchAttributes = async () => {
-            if (!selectedDN) return;
-
-            const requestData = {
-                dn: selectedDN
-            };
-
-            try {
-                const response = await searchAttribute(requestData);
-
-                // 문자열일 경우 split 처리
-                const must = Array.isArray(response.mustAttributes)
-                    ? response.mustAttributes
-                    : response.mustAttributes?.split(',') || [];
-
-                const may = Array.isArray(response.mayAttributes)
-                    ? response.mayAttributes
-                    : response.mayAttributes?.split(',') || [];
-
-                const allAttributes = Array.from(new Set([...must, ...may]));
-                setAvailableAttributes(allAttributes);
-            } catch (error) {
-                console.error("속성 목록 조회 실패:", error.message);
-                setAvailableAttributes([]);
-            }
-        };
-
-        fetchAttributes();
-    }, [selectedDN]);
 
     const handleAttributeSelect = (e) => {
         // 속성 선택 핸들러 함수
@@ -256,8 +211,8 @@ const MonitorInfoPage = () => {
                 <div className="detail-panel">
                     <div className="detail-header">
                         <div className="detail-icons">
-                            <FaPlusSquare onClick={openModal} style={{ cursor: "pointer" }} />
-                            <FaMinusSquare onClick={openModal} style={{ cursor: "pointer" }} />
+                            <FaPlusSquare onClick={() => setShowAddModal(true)} style={{ cursor: "pointer" }} />
+                            {/*<FaMinusSquare onClick={openModal} style={{ cursor: "pointer" }} />*/}
                         </div>
                         <div className="detail-title">
                             {selectedDN ? <h3>{selectedDN}</h3> : <p>좌측 트리에서 RDN 선택</p>}
@@ -291,65 +246,6 @@ const MonitorInfoPage = () => {
                         <p>좌측 트리에서 RDN을 클릭하면 속성이 표시됩니다.</p>
                     )}
                 </div>
-                {isModalOpen && (
-                    <div className="modal-overlay">
-                        <div className="modal-content">
-
-                            <button className="modal-close-btn" onClick={closeModal}>
-                                <IoIosCloseCircleOutline />
-                            </button>
-
-
-                            <div className="modal-body">
-                                <label htmlFor="attribute-select">속성 선택</label>
-                                <div className="dropdown-wrapper">
-                                    <select
-                                        id="attribute-select"
-                                        className="attribute-select"
-                                        value={selectedAttribute}
-                                        onChange={handleAttributeSelect}>
-                                        <option value="">선택하세요</option>
-                                        {availableAttributes.map((attr) => (
-                                            <option key={attr} value={attr}>
-                                                {attr}
-                                            </option>
-                                        ))}
-                                    </select>
-                                </div>
-                            </div>
-                            <div className="modal-table">
-                                <table className="attribute-table">
-                                    <thead>
-                                        <tr>
-                                            <th>속성</th>
-                                            <th>값</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {selectedAttributes.map((attr, index) => (
-                                            <tr key={attr.name}>
-                                                <td>{attr.name}</td>
-                                                <td>
-                                                    <input
-                                                        type="text"
-                                                        value={attr.value}
-                                                        onChange={(e) => handleAttributeValueChange(index, e.target.value)}
-                                                        className="attribute-input"
-                                                    />
-                                                </td>
-                                            </tr>
-                                        ))}
-                                    </tbody>
-                                </table>
-                            </div>
-
-                            <div className="modal-footer">
-                                <button className="modal-btn cancel" onClick={closeModal}>취소</button>
-                                <button className="modal-btn confirm" onClick={handleAddAttributes}>추가</button>
-                            </div>
-                        </div>
-                    </div>
-                )}
             </div>
         </div>
     );
