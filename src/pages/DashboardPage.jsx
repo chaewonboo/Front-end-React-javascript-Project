@@ -44,6 +44,8 @@ const DashboardPage = () => {
     const [showProfileMenu, setShowProfileMenu] = useState(false);
     // const [currentPage, setCurrentPage] = useState(null);
     const [currentPage, setCurrentPage] = useState("monitorInfo");
+    const [showAddAttrModal, setShowAddAttrModal] = useState(false);
+    const [selectedDN, setSelectedDN] = useState(null);
 
     return (
         <div className="dashboard-container">
@@ -51,7 +53,10 @@ const DashboardPage = () => {
             <div className="gnb">
                 <div className="gnb-left">
                     <div className="logo-box">제품 이미지</div>
-                    <MegaMenu setCurrentPage={setCurrentPage} /> {/* 메뉴 클릭 시 페이지 변경 */}
+                    <MegaMenu
+                        setCurrentPage={setCurrentPage}
+                        setShowAddAttrModal={setShowAddAttrModal}
+                    /> {/* 메뉴 클릭 시 페이지 변경 */}
                 </div>
 
                 {/* 우측 상단 프로필 */}
@@ -98,7 +103,14 @@ const DashboardPage = () => {
                 {currentPage === "errorLog" && <ErrorLogPage />}
                 {currentPage === "replicationLog" && <ReplicationLogPage />}
                 {currentPage === "serverStatus" && <ServerStatusPage />}
-                {currentPage === "monitorInfo" && <MonitorInfoPage />}
+                {/*{currentPage === "monitorInfo" && <MonitorInfoPage />}*/}
+                {currentPage === "monitorInfo" && (
+                    <MonitorInfoPage
+                        setShowAddModal={setShowAddAttrModal}
+                        selectedDN={selectedDN}
+                        setSelectedDN={setSelectedDN}
+                    />
+                )}
                 {currentPage === "exportLdif" && <ExportLdifPage />}
                 {currentPage === "importLdif" && <ImportLdifPage />}
                 {currentPage === "syncSearch" && <SyncSearchPage />}
@@ -107,6 +119,15 @@ const DashboardPage = () => {
                 {currentPage === "syncExecute" && <SyncExecutePage />}
                 {currentPage === "syncConfigUpdate" && <SyncConfigUpdatePage />}
             </div>
+
+            {showAddAttrModal && selectedDN && (
+                <AddAttributePage
+                    isModal={true}
+                    selectedDN={selectedDN}
+                    onClose={() => setShowAddAttrModal(false)}
+                />
+            )}
+
 
             {/* FNB (하단 푸터) */}
             <div className="fnb">
