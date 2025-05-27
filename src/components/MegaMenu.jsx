@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "../styles/MegaMenu.css";
 
-const MegaMenu = ({ setCurrentPage, setShowAddAttrModal }) => { // setCurrentPage 받기
+const MegaMenu = ({ setCurrentPage, setShowAddAttrModal, setShowDeleteAttrModal }) => { // setCurrentPage 받기
     const [activeMenu, setActiveMenu] = useState(null);
 
     const menuItems = [
@@ -83,7 +83,9 @@ const MegaMenu = ({ setCurrentPage, setShowAddAttrModal }) => { // setCurrentPag
                                     className="submenu-item"
                                     onClick={() => {
                                         if (sub.page === "addAttribute") {
-                                            setShowAddAttrModal(true); // 모달 열기
+                                            setShowAddAttrModal(true); // Attribute Add 모달 열기
+                                        } else if (sub.page === "deleteAttribute") {
+                                            setShowDeleteAttrModal(true); // Attribute Delete 모달 열기
                                         } else {
                                             setCurrentPage(sub.page); // 그 외에는 페이지 전환
                                         }

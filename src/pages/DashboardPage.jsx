@@ -45,6 +45,7 @@ const DashboardPage = () => {
     // const [currentPage, setCurrentPage] = useState(null);
     const [currentPage, setCurrentPage] = useState("monitorInfo");
     const [showAddAttrModal, setShowAddAttrModal] = useState(false);
+    const [showDeleteAttrModal, setShowDeleteAttrModal] = useState(false);
     const [selectedDN, setSelectedDN] = useState(null);
 
     return (
@@ -56,6 +57,7 @@ const DashboardPage = () => {
                     <MegaMenu
                         setCurrentPage={setCurrentPage}
                         setShowAddAttrModal={setShowAddAttrModal}
+                        setShowDeleteAttrModal={setShowDeleteAttrModal}
                     /> {/* 메뉴 클릭 시 페이지 변경 */}
                 </div>
 
@@ -107,6 +109,7 @@ const DashboardPage = () => {
                 {currentPage === "monitorInfo" && (
                     <MonitorInfoPage
                         setShowAddModal={setShowAddAttrModal}
+                        setShowDeleteModal={setShowDeleteAttrModal}
                         selectedDN={selectedDN}
                         setSelectedDN={setSelectedDN}
                     />
@@ -125,6 +128,13 @@ const DashboardPage = () => {
                     isModal={true}
                     selectedDN={selectedDN}
                     onClose={() => setShowAddAttrModal(false)}
+                />
+            )}
+            {showDeleteAttrModal && selectedDN && (
+                <DeleteAttributePage
+                    isModal={true}
+                    selectedDN={selectedDN}
+                    onClose={() => setShowDeleteAttrModal(false)}
                 />
             )}
 

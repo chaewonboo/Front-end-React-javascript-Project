@@ -74,7 +74,7 @@ const TreeNode = ({ node, nodeKey, depth = 0, onNodeClick, searchText, selectedD
     );
 };
 
-const MonitorInfoPage = ({ setShowAddModal, selectedDN, setSelectedDN }) => {
+const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, selectedDN, setSelectedDN }) => {
     const [treeData, setTreeData] = useState(null);
     const [loading, setLoading] = useState(true);
     const [entryAttributes, setEntryAttributes] = useState(null);
@@ -212,6 +212,7 @@ const MonitorInfoPage = ({ setShowAddModal, selectedDN, setSelectedDN }) => {
                     <div className="detail-header">
                         <div className="detail-icons">
                             <FaPlusSquare onClick={() => setShowAddModal(true)} style={{ cursor: "pointer" }} />
+                            <FaMinusSquare onClick={() => setShowDeleteModal(true)} style={{ cursor: "pointer" }} />
                             {/*<FaMinusSquare onClick={openModal} style={{ cursor: "pointer" }} />*/}
                         </div>
                         <div className="detail-title">
