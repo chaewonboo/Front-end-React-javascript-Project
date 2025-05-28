@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import "../../styles/monitor/MonitorInfoPage.css";
 import { searchEntry } from "../../api/entryApi";
 import { CiCircleMinus, CiCirclePlus } from "react-icons/ci";
-import { FaPlusSquare, FaMinusSquare, FaEdit } from "react-icons/fa";
+import { FaPlusSquare, FaMinusSquare, FaEdit, FaInfoCircle } from "react-icons/fa";
 
 // entries list를 받아 Tree 구조로 변환 함수
 const convertFlatListToTree = (entries) => {
@@ -74,7 +74,7 @@ const TreeNode = ({ node, nodeKey, depth = 0, onNodeClick, searchText, selectedD
     );
 };
 
-const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, setShowModifyModal, selectedDN, setSelectedDN }) => {
+const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, setShowModifyModal, setShowSearchModal, selectedDN, setSelectedDN }) => {
     const [treeData, setTreeData] = useState(null);
     const [loading, setLoading] = useState(true);
     const [entryAttributes, setEntryAttributes] = useState(null);
@@ -214,7 +214,8 @@ const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, setShowModifyMod
                             <FaPlusSquare onClick={() => setShowAddModal(true)} style={{ cursor: "pointer" }} />
                             <FaMinusSquare onClick={() => setShowDeleteModal(true)} style={{ cursor: "pointer" }} />
                             <FaEdit onClick={() => setShowModifyModal(true)} style={{ cursor: "pointer" }} />
-                            {/*<FaMinusSquare onClick={openModal} style={{ cursor: "pointer" }} />*/}
+                            <FaInfoCircle onClick={() => setShowSearchModal(true)} style={{ cursor: "pointer" }} />
+
                         </div>
                         <div className="detail-title">
                             {selectedDN ? <h3>{selectedDN}</h3> : <p>좌측 트리에서 RDN 선택</p>}

@@ -47,6 +47,7 @@ const DashboardPage = () => {
     const [showAddAttrModal, setShowAddAttrModal] = useState(false);
     const [showDeleteAttrModal, setShowDeleteAttrModal] = useState(false);
     const [showModifyAttrModal, setShowModifyAttrModal] = useState(false);
+    const [showSearchModal, setShowSearchModal] = useState(false);
     const [selectedDN, setSelectedDN] = useState(null);
 
     return (
@@ -60,6 +61,7 @@ const DashboardPage = () => {
                         setShowAddAttrModal={setShowAddAttrModal}
                         setShowDeleteAttrModal={setShowDeleteAttrModal}
                         setShowModifyAttrModal={setShowModifyAttrModal}
+                        setShowSearchAttrModal={setShowSearchModal}
                     /> {/* 메뉴 클릭 시 페이지 변경 */}
                 </div>
 
@@ -113,6 +115,7 @@ const DashboardPage = () => {
                         setShowAddModal={setShowAddAttrModal}
                         setShowDeleteModal={setShowDeleteAttrModal}
                         setShowModifyModal={setShowModifyAttrModal}
+                        setShowSearchModal={setShowSearchModal}
                         selectedDN={selectedDN}
                         setSelectedDN={setSelectedDN}
                     />
@@ -146,6 +149,14 @@ const DashboardPage = () => {
                     isModal={true}
                     selectedDN={selectedDN}
                     onClose={() => setShowModifyAttrModal(false)}
+                />
+            )}
+
+            {showSearchModal && (
+                <SearchAttributePage
+                    selectedDN={selectedDN}
+                    onClose={() => setShowSearchModal(false)}
+                    isModal={true}
                 />
             )}
 
