@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "../styles/MegaMenu.css";
+import "../styles/components/MegaMenu.css";
 
 const MegaMenu = ({ setCurrentPage, setShowAddAttrModal, setShowDeleteAttrModal, setShowModifyAttrModal, setShowSearchAttrModal }) => { // setCurrentPage 받기
     const [activeMenu, setActiveMenu] = useState(null);

@@ -1,6 +1,6 @@
 // 공통 입력 Field Component
 import React from "react";
-import "../styles/InputField.css";
+import "../styles/components/InputField.css";
 
 // LoginPage에서 Input Field 입력할 Label 정의
 // value와 onChange를 props(properties, react에서 component간에 데이터 전달 방식)로 추가

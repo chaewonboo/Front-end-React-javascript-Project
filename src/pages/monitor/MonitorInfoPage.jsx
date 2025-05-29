@@ -3,6 +3,7 @@ import "../../styles/monitor/MonitorInfoPage.css";
 import { searchEntry } from "../../api/entryApi";
 import { CiCircleMinus, CiCirclePlus } from "react-icons/ci";
 import { FaPlusSquare, FaMinusSquare, FaEdit, FaInfoCircle } from "react-icons/fa";
+import { CiMenuKebab } from "react-icons/ci";
 
 // entries list를 받아 Tree 구조로 변환 함수
 const convertFlatListToTree = (entries) => {
@@ -125,57 +126,6 @@ const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, setShowModifyMod
         }
     };
 
-
-    const handleAttributeSelect = (e) => {
-        // 속성 선택 핸들러 함수
-        const selected = e.target.value;
-
-        // 중복 속성 금지 조건
-        if (!selected || selectedAttributes.some(attr => attr.name === selected)) return;
-
-        setSelectedAttributes(prev => [...prev, { name: selected, value: "" }]);
-    };
-
-    const handleAttributeValueChange = (index, newValue) => {
-        // 값 입력 핸들러 함수
-        setSelectedAttributes(prev => {
-            const updated = [...prev];
-            updated[index].value = newValue;
-            return updated;
-        });
-    };
-
-    const handleAddAttributes = async () => {
-        if (!selectedDN || selectedAttributes.length === 0) {
-            alert("추가할 속성이 없습니다.");
-            return;
-        }
-
-        // attributes 배열로 변환
-        const attributesArray = selectedAttributes
-            .filter(attr => attr.name && attr.value)
-            .map(attr => ({ [attr.name]: attr.value }));
-
-        const requestData = {
-            dn: selectedDN,
-            attributes: attributesArray,
-        };
-
-        try {
-            await addAttribute(requestData);
-            alert("속성 추가 성공!");
-
-            // 엔트리 다시 조회
-            handleNodeClick(selectedDN);
-
-            // 모달 초기화
-            setIsModalOpen(false);
-            setSelectedAttribute("");
-            setSelectedAttributes([]);
-        } catch (error) {
-            alert("속성 추가 실패: " + error.message);
-        }
-    };
     return (
         <div className="monitor-info-container">
             <div className="tree-detail-layout">
@@ -188,6 +138,9 @@ const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, setShowModifyMod
                             onChange={(e) => setSearchText(e.target.value)}
                             className="tree-search-input"
                         />
+                        <div className="tree-search-icon">
+                            <CiMenuKebab onClick={() => setShowSearchModal(true)} style={{ cursor: "pointer" }} />
+                        </div>
                     </div>
                     {loading ? (
                         <p>로딩 중...</p>

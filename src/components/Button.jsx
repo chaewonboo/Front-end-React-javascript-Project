@@ -1,6 +1,6 @@
 // 공통 버튼 Component
 import React from "react";
-import "../styles/Button.css";
+import "../styles/components/Button.css";
 
 const Button = ({ text, onClick }) => {
     return (
