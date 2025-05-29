@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "../../styles/monitor/MonitorInfoPage.css";
+import ContextMenu from "../../components/ContextMenu";
 import { searchEntry } from "../../api/entryApi";
 import { CiCircleMinus, CiCirclePlus } from "react-icons/ci";
 import { FaPlusSquare, FaMinusSquare, FaEdit, FaInfoCircle } from "react-icons/fa";
@@ -80,6 +81,7 @@ const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, setShowModifyMod
     const [loading, setLoading] = useState(true);
     const [entryAttributes, setEntryAttributes] = useState(null);
     const [searchText, setSearchText] = useState("");
+    const [showContextMenu, setShowContextMenu] = useState(false);
 
     useEffect(() => {
         const fetchData = async () => {
@@ -138,8 +140,21 @@ const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, setShowModifyMod
                             onChange={(e) => setSearchText(e.target.value)}
                             className="tree-search-input"
                         />
-                        <div className="tree-search-icon">
-                            <CiMenuKebab onClick={() => setShowSearchModal(true)} style={{ cursor: "pointer" }} />
+                        <div className="tree-search-icon" style={{ position: "relative", display: "inline-block" }}
+                            onMouseEnter={() => setShowContextMenu(true)}
+                            onMouseLeave={() => setShowContextMenu(false)}>
+                            <CiMenuKebab />
+                            {showContextMenu && (
+                                <ContextMenu
+                                    onActionSelect={(action) => {
+                                        setShowContextMenu(false);
+                                        if (action === "add") setShowAddModal(true);
+                                        else if (action === "delete") setShowDeleteModal(true);
+                                        else if (action === "rename") setShowModifyModal(true);
+                                        else if (action === "export") console.log("내보내기!");
+                                    }}
+                                />
+                            )}
                         </div>
                     </div>
                     {loading ? (

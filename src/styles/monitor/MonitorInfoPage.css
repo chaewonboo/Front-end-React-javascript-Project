@@ -10,7 +10,8 @@
     border: 2px solid black;
     border-radius: 0;
     max-height: 600px;
-    overflow: auto;
+    overflow: visible;
+    position: relative;
 }
 
 .tree-search {
