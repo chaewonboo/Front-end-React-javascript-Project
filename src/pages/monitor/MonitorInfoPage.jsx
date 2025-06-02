@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import "../../styles/monitor/MonitorInfoPage.css";
 import ContextMenu from "../../components/ContextMenu";
 import { searchEntry } from "../../api/entryApi";
+import EntryAddPage from "../entry/EntryAddPage";
 import { CiCircleMinus, CiCirclePlus } from "react-icons/ci";
 import { FaPlusSquare, FaMinusSquare, FaEdit, FaInfoCircle } from "react-icons/fa";
 import { CiMenuKebab } from "react-icons/ci";
@@ -83,6 +84,8 @@ const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, setShowModifyMod
     const [searchText, setSearchText] = useState("");
     const [showContextMenu, setShowContextMenu] = useState(false);
 
+    const [showAddEntryModal, setShowAddEntryModal] = useState(false);
+
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -148,7 +151,7 @@ const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, setShowModifyMod
                                 <ContextMenu
                                     onActionSelect={(action) => {
                                         setShowContextMenu(false);
-                                        if (action === "add") setShowAddModal(true);
+                                        if (action === "add") setShowAddEntryModal(true);
                                         else if (action === "delete") setShowDeleteModal(true);
                                         else if (action === "rename") setShowModifyModal(true);
                                         else if (action === "export") console.log("내보내기!");
@@ -156,7 +159,10 @@ const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, setShowModifyMod
                                 />
                             )}
                         </div>
+                        <EntryAddPage open={showAddEntryModal} onClose={() => setShowAddEntryModal(false)} />
+
                     </div>
+
                     {loading ? (
                         <p>로딩 중...</p>
                     ) : (

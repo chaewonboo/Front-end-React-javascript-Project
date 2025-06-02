@@ -44,10 +44,15 @@ const DashboardPage = () => {
     const [showProfileMenu, setShowProfileMenu] = useState(false);
     // const [currentPage, setCurrentPage] = useState(null);
     const [currentPage, setCurrentPage] = useState("monitorInfo");
+    // Attribute Menu 연결
     const [showAddAttrModal, setShowAddAttrModal] = useState(false);
     const [showDeleteAttrModal, setShowDeleteAttrModal] = useState(false);
     const [showModifyAttrModal, setShowModifyAttrModal] = useState(false);
     const [showSearchModal, setShowSearchModal] = useState(false);
+
+    // Entry Menu 연결
+    const [showAddEntryModal, setShowAddEntryModal] = useState(false);
+
     const [selectedDN, setSelectedDN] = useState(null);
 
     return (
@@ -62,6 +67,7 @@ const DashboardPage = () => {
                         setShowDeleteAttrModal={setShowDeleteAttrModal}
                         setShowModifyAttrModal={setShowModifyAttrModal}
                         setShowSearchAttrModal={setShowSearchModal}
+                        setShowAddEntryModal={setShowAddEntryModal}
                     /> {/* 메뉴 클릭 시 페이지 변경 */}
                 </div>
 
@@ -129,6 +135,7 @@ const DashboardPage = () => {
                 {currentPage === "syncConfigUpdate" && <SyncConfigUpdatePage />}
             </div>
 
+            {/*Attribute Menu 관련 설정*/}
             {showAddAttrModal && selectedDN && (
                 <AddAttributePage
                     isModal={true}
@@ -143,7 +150,6 @@ const DashboardPage = () => {
                     onClose={() => setShowDeleteAttrModal(false)}
                 />
             )}
-
             {showModifyAttrModal && selectedDN && (
                 <ModifyAttributePage
                     isModal={true}
@@ -151,12 +157,20 @@ const DashboardPage = () => {
                     onClose={() => setShowModifyAttrModal(false)}
                 />
             )}
-
             {showSearchModal && (
                 <SearchAttributePage
                     selectedDN={selectedDN}
                     onClose={() => setShowSearchModal(false)}
                     isModal={true}
+                />
+            )}
+
+            {/*Entry Menu 관련 설정*/}
+            {showAddEntryModal && (
+                <EntryAddPage
+                    open={showAddEntryModal}
+                    selectedDN={selectedDN}  // 그냥 넘겨준다 (null일 수도 있고 값이 있을 수도 있음)
+                    onClose={() => setShowAddEntryModal(false)}
                 />
             )}
 

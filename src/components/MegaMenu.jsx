@@ -1,7 +1,14 @@
 import React, { useState } from "react";
 import "../styles/components/MegaMenu.css";
 
-const MegaMenu = ({ setCurrentPage, setShowAddAttrModal, setShowDeleteAttrModal, setShowModifyAttrModal, setShowSearchAttrModal }) => { // setCurrentPage 받기
+const MegaMenu = ({
+    setCurrentPage,
+    setShowAddAttrModal,
+    setShowDeleteAttrModal,
+    setShowModifyAttrModal,
+    setShowSearchAttrModal,
+    setShowAddEntryModal
+}) => { // setCurrentPage 받기
     const [activeMenu, setActiveMenu] = useState(null);
 
     const menuItems = [
@@ -90,6 +97,8 @@ const MegaMenu = ({ setCurrentPage, setShowAddAttrModal, setShowDeleteAttrModal,
                                             setShowModifyAttrModal(true); // Attribute Modify 모달 열기
                                         } else if (sub.page === "searchAttribute") {
                                             setShowSearchAttrModal(true); // Attribute Search 모달 열기
+                                        } else if (sub.page === "entryAdd") {
+                                            setShowAddEntryModal(true);
                                         } else {
                                             setCurrentPage(sub.page); // 그 외에는 페이지 전환
                                         }
