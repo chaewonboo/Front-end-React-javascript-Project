@@ -2,8 +2,9 @@ import React, { useState, useEffect } from "react";
 import "../../styles/entry/EntryAddPage.css";
 import { addEntry } from "../../api/entryApi";
 import { searchAllSchema, searchSchema } from "../../api/schemaApi";
+import { IoIosCloseCircleOutline } from "react-icons/io";
 
-const EntryAddPage = ({ open, onClose }) => {
+const EntryAddPage = ({ open, onClose, baseDn }) => {
     const [dn, setDn] = useState("");
     const [searchInput, setSearchInput] = useState("");
     const [schemaList, setSchemaList] = useState([]);
@@ -64,6 +65,12 @@ const EntryAddPage = ({ open, onClose }) => {
         }
     }, [selectedObjectClasses]);
 
+    useEffect(() => {
+        if (open) {
+            setDn(baseDn || "");
+        }
+    }, [open, baseDn]);
+
     const handleSelectObjectClass = (className) => {
         if (className === "top") return; // objectClass Top 제외 (필수 적용)
         if (!selectedObjectClasses.includes(className)) {
@@ -110,9 +117,11 @@ const EntryAddPage = ({ open, onClose }) => {
 
     return (
         <div className="entry-add-modal">
+            <button className="modal-close-btn" onClick={onClose}>
+                <IoIosCloseCircleOutline />
+            </button>
             <div className="entry-add-content">
-                <h2>엔트리 추가</h2>
-
+                {/*<h2>엔트리 추가</h2>*/}
                 <div className="form-group">
                     <label>Distinguished Name (DN)</label>
                     <input type="text" value={dn} onChange={(e) => setDn(e.target.value)} />
@@ -150,28 +159,63 @@ const EntryAddPage = ({ open, onClose }) => {
                 </div>
 
                 <div className="attribute-section">
-                    <h4>필수 속성 (MUST)</h4>
-                    {mustAttributes.map((attr) => (
-                        <div key={attr} className="attribute-row">
-                            <label>{attr}</label>
-                            <input type="text" value={attributeValues[attr] || ""} onChange={(e) => handleInputChange(attr, e.target.value)} />
-                        </div>
-                    ))}
+                    <h4>필수 어트리뷰트 (Must)</h4>
+                    <div className="must-attribute-box">
+                        <table className="attribute-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Value</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {mustAttributes.map((attr) => (
+                                    <tr key={attr}>
+                                        <td>{attr}</td>
+                                        <td>
+                                            <input
+                                                type="text"
+                                                value={attributeValues[attr] || ""}
+                                                onChange={(e) => handleInputChange(attr, e.target.value)}
+                                            />
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
 
-                    <h4>선택 속성 (MAY)</h4>
+
+                    <h4>선택 어트리뷰트 (May)</h4>
                     <div className="may-attribute-box">
-                        {mayAttributes.map((attr) => (
-                            <div key={attr} className="attribute-row">
-                                <label>{attr}</label>
-                                <input type="text" value={attributeValues[attr] || ""} onChange={(e) => handleInputChange(attr, e.target.value)} />
-                            </div>
-                        ))}
+                        <table className="attribute-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Value</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {mayAttributes.map((attr) => (
+                                    <tr key={attr}>
+                                        <td>{attr}</td>
+                                        <td>
+                                            <input
+                                                type="text"
+                                                value={attributeValues[attr] || ""}
+                                                onChange={(e) => handleInputChange(attr, e.target.value)}
+                                            />
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
                     </div>
                 </div>
 
                 <div className="button-row">
-                    <button className="submit-btn" onClick={handleAddEntry}>엔트리 추가</button>
                     <button className="cancel-btn" onClick={onClose}>닫기</button>
+                    <button className="submit-btn" onClick={handleAddEntry}>엔트리 추가</button>
                 </div>
 
                 {message && <p className="result-message">{message}</p>}

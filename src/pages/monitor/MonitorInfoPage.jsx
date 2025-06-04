@@ -85,6 +85,7 @@ const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, setShowModifyMod
     const [showContextMenu, setShowContextMenu] = useState(false);
 
     const [showAddEntryModal, setShowAddEntryModal] = useState(false);
+    const [addEntryBaseDn, setAddEntryBaseDn] = useState("");
 
     useEffect(() => {
         const fetchData = async () => {
@@ -151,7 +152,10 @@ const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, setShowModifyMod
                                 <ContextMenu
                                     onActionSelect={(action) => {
                                         setShowContextMenu(false);
-                                        if (action === "add") setShowAddEntryModal(true);
+                                        if (action === "add") {
+                                            setAddEntryBaseDn(selectedDN);
+                                            setShowAddEntryModal(true);
+                                        }
                                         else if (action === "delete") setShowDeleteModal(true);
                                         else if (action === "rename") setShowModifyModal(true);
                                         else if (action === "export") console.log("내보내기!");
@@ -159,7 +163,9 @@ const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, setShowModifyMod
                                 />
                             )}
                         </div>
-                        <EntryAddPage open={showAddEntryModal} onClose={() => setShowAddEntryModal(false)} />
+                        {showAddEntryModal && (
+                            <EntryAddPage open={showAddEntryModal} onClose={() => setShowAddEntryModal(false)} baseDn={addEntryBaseDn} />
+                        )}
 
                     </div>
 
