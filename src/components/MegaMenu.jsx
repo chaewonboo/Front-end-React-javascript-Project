@@ -9,7 +9,8 @@ const MegaMenu = ({
     setShowSearchAttrModal,
     setShowAddEntryModal,
     setShowCopyEntryModal,
-    setShowDeleteEntryModal
+    setShowDeleteEntryModal,
+    setShowModifyEntryModal
 }) => { // setCurrentPage 받기
     const [activeMenu, setActiveMenu] = useState(null);
 
@@ -105,6 +106,8 @@ const MegaMenu = ({
                                             setShowCopyEntryModal(true);
                                         } else if (sub.page === "entryDelete") {
                                             setShowDeleteEntryModal(true);
+                                        } else if (sub.page === "entryModify") {
+                                            setShowModifyEntryModal(true);
                                         } else {
                                             setCurrentPage(sub.page); // 그 외에는 페이지 전환
                                         }
