@@ -52,6 +52,7 @@ const DashboardPage = () => {
 
     // Entry Menu 연결
     const [showAddEntryModal, setShowAddEntryModal] = useState(false);
+    const [showCopyEntryModal, setShowCopyEntryModal] = useState(false);
 
     const [selectedDN, setSelectedDN] = useState(null);
 
@@ -68,6 +69,7 @@ const DashboardPage = () => {
                         setShowModifyAttrModal={setShowModifyAttrModal}
                         setShowSearchAttrModal={setShowSearchModal}
                         setShowAddEntryModal={setShowAddEntryModal}
+                        setShowCopyEntryModal={setShowCopyEntryModal}
                     /> {/* 메뉴 클릭 시 페이지 변경 */}
                 </div>
 
@@ -172,6 +174,9 @@ const DashboardPage = () => {
                     selectedDN={selectedDN}  // 그냥 넘겨준다 (null일 수도 있고 값이 있을 수도 있음)
                     onClose={() => setShowAddEntryModal(false)}
                 />
+            )}
+            {showCopyEntryModal && (
+                <EntryCopyPage open={showCopyEntryModal} onClose={() => setShowCopyEntryModal(false)} />
             )}
 
 
