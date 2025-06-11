@@ -53,6 +53,7 @@ const DashboardPage = () => {
     // Entry Menu 연결
     const [showAddEntryModal, setShowAddEntryModal] = useState(false);
     const [showCopyEntryModal, setShowCopyEntryModal] = useState(false);
+    const [showDeleteEntryModal, setShowDeleteEntryModal] = useState(false);
 
     const [selectedDN, setSelectedDN] = useState(null);
 
@@ -70,6 +71,7 @@ const DashboardPage = () => {
                         setShowSearchAttrModal={setShowSearchModal}
                         setShowAddEntryModal={setShowAddEntryModal}
                         setShowCopyEntryModal={setShowCopyEntryModal}
+                        setShowDeleteEntryModal={setShowDeleteEntryModal}
                     /> {/* 메뉴 클릭 시 페이지 변경 */}
                 </div>
 
@@ -177,6 +179,9 @@ const DashboardPage = () => {
             )}
             {showCopyEntryModal && (
                 <EntryCopyPage open={showCopyEntryModal} onClose={() => setShowCopyEntryModal(false)} />
+            )}
+            {showDeleteEntryModal && (
+                <EntryDeletePage open={showDeleteEntryModal} onClose={() => setShowDeleteEntryModal(false)} />
             )}
 
 
