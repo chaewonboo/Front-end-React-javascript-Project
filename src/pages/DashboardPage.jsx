@@ -55,6 +55,8 @@ const DashboardPage = () => {
     const [showCopyEntryModal, setShowCopyEntryModal] = useState(false);
     const [showDeleteEntryModal, setShowDeleteEntryModal] = useState(false);
     const [showModifyEntryModal, setShowModifyEntryModal] = useState(false);
+    const [showMoveEntryModal, setShowMoveEntryModal] = useState(false);
+
 
     const [selectedDN, setSelectedDN] = useState(null);
 
@@ -74,6 +76,7 @@ const DashboardPage = () => {
                         setShowCopyEntryModal={setShowCopyEntryModal}
                         setShowDeleteEntryModal={setShowDeleteEntryModal}
                         setShowModifyEntryModal={setShowModifyEntryModal}
+                        setShowMoveEntryModal={setShowMoveEntryModal}
                     /> {/* 메뉴 클릭 시 페이지 변경 */}
                 </div>
 
@@ -190,6 +193,14 @@ const DashboardPage = () => {
                 onClose={() => setShowModifyEntryModal(false)}
                 baseDn={selectedDN} // 선택된 DN이 있을 경우 전달
             />
+            {showMoveEntryModal && (
+                <EntryMovePage
+                    open={showMoveEntryModal}
+                    onClose={() => setShowMoveEntryModal(false)}
+                    baseDn={selectedDN}
+                />
+            )}
+
 
 
             {/* FNB (하단 푸터) */}
