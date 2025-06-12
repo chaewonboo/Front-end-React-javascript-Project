@@ -39,6 +39,10 @@
     margin-bottom: 15px;
 }
 
+.form-group label {
+    margin-top: 0px;
+}
+
 label {
     display: block;
     font-weight: bold;

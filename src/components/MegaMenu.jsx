@@ -12,7 +12,9 @@ const MegaMenu = ({
     setShowDeleteEntryModal,
     setShowModifyEntryModal,
     setShowMoveEntryModal,
-    setShowSearchEntryModal
+    setShowSearchEntryModal,
+    setShowSearchSchemaModal,
+    setShowAllSchemaSearchModal
 }) => { // setCurrentPage 받기
     const [activeMenu, setActiveMenu] = useState(null);
 
@@ -114,6 +116,10 @@ const MegaMenu = ({
                                             setShowMoveEntryModal(true);
                                         } else if (sub.page === "entrySearch") {
                                             setShowSearchEntryModal(true);
+                                        } else if (sub.page === "schemaSearch") {
+                                            setShowSearchSchemaModal(true);
+                                        } else if (sub.page === "allSchemaSearch") {
+                                            setShowAllSchemaSearchModal(true);
                                         } else {
                                             setCurrentPage(sub.page); // 그 외에는 페이지 전환
                                         }

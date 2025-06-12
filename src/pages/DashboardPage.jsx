@@ -58,6 +58,9 @@ const DashboardPage = () => {
     const [showMoveEntryModal, setShowMoveEntryModal] = useState(false);
     const [showSearchEntryModal, setShowSearchEntryModal] = useState(false);
 
+    // Schema Menu 연결
+    const [showSearchSchemaModal, setShowSearchSchemaModal] = useState(false);
+    const [showAllSchemaSearchModal, setShowAllSchemaSearchModal] = useState(false);
 
     const [selectedDN, setSelectedDN] = useState(null);
 
@@ -79,6 +82,8 @@ const DashboardPage = () => {
                         setShowModifyEntryModal={setShowModifyEntryModal}
                         setShowMoveEntryModal={setShowMoveEntryModal}
                         setShowSearchEntryModal={setShowSearchEntryModal}
+                        setShowSearchSchemaModal={setShowSearchSchemaModal}
+                        setShowAllSchemaSearchModal={setShowAllSchemaSearchModal}
                     /> {/* 메뉴 클릭 시 페이지 변경 */}
                 </div>
 
@@ -208,6 +213,16 @@ const DashboardPage = () => {
                 baseDn={selectedDN}
             />
 
+            {/*Schema Menu 관련 설정*/}
+            {showSearchSchemaModal && (
+                <SchemaSearchPage open={showSearchSchemaModal} onClose={() => setShowSearchSchemaModal(false)} />
+            )}
+            {showAllSchemaSearchModal && (
+                <AllSchemaSearchPage
+                    open={showAllSchemaSearchModal}
+                    onClose={() => setShowAllSchemaSearchModal(false)}
+                />
+            )}
 
 
             {/* FNB (하단 푸터) */}

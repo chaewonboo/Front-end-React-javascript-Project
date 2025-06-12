@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import "../../styles/schema/AllSchemaSearchPage.css";
 import { searchAllSchema } from "../../api/schemaApi";
+import { IoIosCloseCircleOutline } from "react-icons/io";
 
-const AllSchemaSearchPage = () => {
+const AllSchemaSearchPage = ({ open, onClose }) => {
     const [results, setResults] = useState(null);
 
     const handleSearch = async () => {
@@ -14,17 +15,23 @@ const AllSchemaSearchPage = () => {
         }
     };
 
-    return (
-        <div className="schema-search-container">
-            <h2>모든 스키마 검색</h2>
-            <button onClick={handleSearch}>검색</button>
+    if (!open) return null;
 
-            <div className="search-results">
-                {results ? (
-                    <pre>{JSON.stringify(results, null, 2)}</pre>
-                ) : (
-                    <p>검색 결과가 없습니다.</p>
-                )}
+    return (
+        <div className="all-schema-search-modal">
+            <div className="all-schema-search-content">
+                <button className="modal-close-btn" onClick={onClose}>
+                    <IoIosCloseCircleOutline />
+                </button>
+                <h2>모든 스키마 검색</h2>
+                <button onClick={handleSearch}>검색</button>
+                <div className="search-results">
+                    {results ? (
+                        <pre>{JSON.stringify(results, null, 2)}</pre>
+                    ) : (
+                        <p>검색 결과가 없습니다.</p>
+                    )}
+                </div>
             </div>
         </div>
     );
