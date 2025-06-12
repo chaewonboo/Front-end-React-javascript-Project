@@ -25,23 +25,6 @@
     flex-direction: column;
 }
 
-.form-group {
-    max-width: 100%;
-    margin-bottom: 0px !important;
-}
-
-.form-group label {
-    margin: 0px;
-}
-
-.form-group input {
-    max-width: 420px;
-    /*나중에 수정필요 확대시 달라짐*/
-    width: 100%;
-    padding: 6px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
-}
 
 .search-result {
     border: 1px solid #ddd;

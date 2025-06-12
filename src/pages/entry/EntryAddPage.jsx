@@ -122,12 +122,12 @@ const EntryAddPage = ({ open, onClose, baseDn }) => {
             </button>
             <div className="entry-add-content">
                 {/*<h2>엔트리 추가</h2>*/}
-                <div className="form-group">
+                <div className="form-group-a">
                     <label>Distinguished Name (DN)</label>
                     <input type="text" value={dn} onChange={(e) => setDn(e.target.value)} />
                 </div>
 
-                <div className="form-group">
+                <div className="form-group-a">
                     <label>ObjectClass</label>
                     <input
                         type="text"

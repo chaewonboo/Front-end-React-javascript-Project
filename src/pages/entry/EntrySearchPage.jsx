@@ -41,15 +41,15 @@ const EntrySearchPage = ({ open, onClose, baseDn }) => {
                     <IoIosCloseCircleOutline />
                 </button>
                 <h2>엔트리 검색</h2>
-                <div className="form-group">
+                <div className="form-group-s">
                     <label>Base DN</label>
                     <input type="text" value={searchBase} onChange={(e) => setSearchBase(e.target.value)} />
                 </div>
-                <div className="form-group">
+                <div className="form-group-s">
                     <label>Filter</label>
                     <input type="text" value={searchFilter} onChange={(e) => setSearchFilter(e.target.value)} />
                 </div>
-                <div className="form-group">
+                <div className="form-group-s">
                     <label>Attributes</label>
                     <input type="text" value={attributesInput} onChange={(e) => setAttributesInput(e.target.value)} />
                 </div>

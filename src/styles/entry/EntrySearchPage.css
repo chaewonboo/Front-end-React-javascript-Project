@@ -42,20 +42,20 @@
     margin-bottom: 20px;
 }
 
-.form-group {
+.form-group-s {
     display: flex;
     align-items: center;
     gap: 20px;
     margin-bottom: 15px;
 }
 
-.form-group label {
+.form-group-s label {
     font-weight: bold;
     width: 100px;
     margin-bottom: 0;
 }
 
-.form-group input {
+.form-group-s input {
     width: 100%;
     padding: 8px;
     border: 1px solid #ccc;
