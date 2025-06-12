@@ -56,6 +56,7 @@ const DashboardPage = () => {
     const [showDeleteEntryModal, setShowDeleteEntryModal] = useState(false);
     const [showModifyEntryModal, setShowModifyEntryModal] = useState(false);
     const [showMoveEntryModal, setShowMoveEntryModal] = useState(false);
+    const [showSearchEntryModal, setShowSearchEntryModal] = useState(false);
 
 
     const [selectedDN, setSelectedDN] = useState(null);
@@ -77,6 +78,7 @@ const DashboardPage = () => {
                         setShowDeleteEntryModal={setShowDeleteEntryModal}
                         setShowModifyEntryModal={setShowModifyEntryModal}
                         setShowMoveEntryModal={setShowMoveEntryModal}
+                        setShowSearchEntryModal={setShowSearchEntryModal}
                     /> {/* 메뉴 클릭 시 페이지 변경 */}
                 </div>
 
@@ -200,6 +202,11 @@ const DashboardPage = () => {
                     baseDn={selectedDN}
                 />
             )}
+            <EntrySearchPage
+                open={showSearchEntryModal}
+                onClose={() => setShowSearchEntryModal(false)}
+                baseDn={selectedDN}
+            />
 
 
 
