@@ -63,6 +63,10 @@ const DashboardPage = () => {
     const [showAllSchemaSearchModal, setShowAllSchemaSearchModal] = useState(false);
     const [showRegisterSchemaModal, setShowRegisterSchemaModal] = useState(false);
     const [showDeleteSchemaModal, setShowDeleteSchemaModal] = useState(false);
+    const [showRegisterAttributeTypeModal, setShowRegisterAttributeTypeModal] = useState(false);
+    const [showAttributeTypeDeleteModal, setShowAttributeTypeDeleteModal] = useState(false);
+    const [showAttributeTypeBatchRegisterModal, setShowAttributeTypeBatchRegisterModal] = useState(false);
+
 
 
     const [selectedDN, setSelectedDN] = useState(null);
@@ -89,6 +93,9 @@ const DashboardPage = () => {
                         setShowAllSchemaSearchModal={setShowAllSchemaSearchModal}
                         setShowRegisterSchemaModal={setShowRegisterSchemaModal}
                         setShowDeleteSchemaModal={setShowDeleteSchemaModal}
+                        setShowRegisterAttributeTypeModal={setShowRegisterAttributeTypeModal}
+                        setShowAttributeTypeDeleteModal={setShowAttributeTypeDeleteModal}
+                        setShowAttributeTypeBatchRegisterModal={setShowAttributeTypeBatchRegisterModal}
                     /> {/* 메뉴 클릭 시 페이지 변경 */}
                 </div>
 
@@ -239,6 +246,19 @@ const DashboardPage = () => {
                     open={showDeleteSchemaModal}
                     onClose={() => setShowDeleteSchemaModal(false)}
                 />
+            )}
+            <AttributeTypeRegisterPage
+                open={showRegisterAttributeTypeModal}
+                onClose={() => setShowRegisterAttributeTypeModal(false)}
+            />
+            {showAttributeTypeDeleteModal && (
+                <AttributeTypeDeletePage
+                    open={showAttributeTypeDeleteModal}
+                    onClose={() => setShowAttributeTypeDeleteModal(false)}
+                />
+            )}
+            {showAttributeTypeBatchRegisterModal && (
+                <AttributeTypeBatchRegisterPage onClose={() => setShowAttributeTypeBatchRegisterModal(false)} />
             )}
 
             {/* FNB (하단 푸터) */}

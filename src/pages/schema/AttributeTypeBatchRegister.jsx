@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import "../../styles/schema/AttributeTypeBatchRegisterPage.css";
 import { registerAttributesTypeBatch } from "../../api/schemaApi";
+import { IoIosCloseCircleOutline } from "react-icons/io";
 
-const AttributeTypeBatchRegisterPage = () => {
+const AttributeTypeBatchRegisterPage = ({ onClose }) => {
     const [batchInput, setBatchInput] = useState("");
     const [responseMessage, setResponseMessage] = useState("");
 
@@ -13,7 +14,7 @@ const AttributeTypeBatchRegisterPage = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const parsed = JSON.parse(batchInput); // JSON 배열 형태
+            const parsed = JSON.parse(batchInput);
             const response = await registerAttributesTypeBatch(parsed);
             setResponseMessage(response);
         } catch (error) {
@@ -22,18 +23,23 @@ const AttributeTypeBatchRegisterPage = () => {
     };
 
     return (
-        <div className="batch-register-container">
-            <h2>어트리뷰트 타입 멀티 등록</h2>
-            <form onSubmit={handleSubmit}>
-                <textarea
-                    rows="15"
-                    placeholder='예: [{"oid": "1.2.3", "attributeName": "testAttr", "syntax": "directory string", "description": "설명"}]'
-                    value={batchInput}
-                    onChange={handleChange}
-                />
-                <button type="submit">멀티 등록</button>
-            </form>
-            {responseMessage && <p className="response-message">{responseMessage}</p>}
+        <div className="attribute-batch-modal">
+            <button className="modal-close-btn" onClick={onClose}>
+                <IoIosCloseCircleOutline />
+            </button>
+            <div className="attribute-batch-content">
+                <h2>어트리뷰트 타입 멀티 등록</h2>
+                <form onSubmit={handleSubmit}>
+                    <textarea
+                        rows="15"
+                        placeholder='예: [{"oid": "1.2.3", "attributeName": "testAttr", "syntax": "directory string", "description": "설명"}]'
+                        value={batchInput}
+                        onChange={handleChange}
+                    />
+                    <button type="submit">Attributes Multi 등록</button>
+                </form>
+                {responseMessage && <p className="response-message">{responseMessage}</p>}
+            </div>
         </div>
     );
 };

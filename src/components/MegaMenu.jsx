@@ -16,7 +16,10 @@ const MegaMenu = ({
     setShowSearchSchemaModal,
     setShowAllSchemaSearchModal,
     setShowRegisterSchemaModal,
-    setShowDeleteSchemaModal
+    setShowDeleteSchemaModal,
+    setShowRegisterAttributeTypeModal,
+    setShowAttributeTypeDeleteModal,
+    setShowAttributeTypeBatchRegisterModal
 }) => { // setCurrentPage 받기
     const [activeMenu, setActiveMenu] = useState(null);
 
@@ -126,6 +129,12 @@ const MegaMenu = ({
                                             setShowRegisterSchemaModal(true);
                                         } else if (sub.page === "schemaDelete") {
                                             setShowDeleteSchemaModal(true);
+                                        } else if (sub.page === "registerAttributeType") {
+                                            setShowRegisterAttributeTypeModal(true);
+                                        } else if (sub.page === "attributeTypeDelete") {
+                                            setShowAttributeTypeDeleteModal(true);
+                                        } else if (sub.page === "attributeTypeBatchRegister") {
+                                            setShowAttributeTypeBatchRegisterModal(true);
                                         } else {
                                             setCurrentPage(sub.page); // 그 외에는 페이지 전환
                                         }
