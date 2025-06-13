@@ -23,7 +23,7 @@ import AttributeTypeRegisterPage from "./schema/AttributeTypeRegisterPage";
 import AttributeTypeBatchRegisterPage from "./schema/AttributeTypeBatchRegisterPage";
 import AttributeTypeDeletePage from "./schema/AttributeTypeDeletePage";
 
-import AccessLogPage from "./log/AccessLogPage";
+import LogPage from "./log/LogPage";
 import AuditLogPage from "./log/AuditLogPage";
 import ErrorLogPage from "./log/ErrorLogPage";
 import ReplicationLogPage from "./log/ReplicationLogPage";
@@ -138,10 +138,7 @@ const DashboardPage = () => {
                 {currentPage === "registerAttributeType" && <AttributeTypeRegisterPage />}
                 {currentPage === "attributeTypeBatchRegister" && <AttributeTypeBatchRegisterPage />}
                 {currentPage === "attributeTypeDelete" && <AttributeTypeDeletePage />}
-                {currentPage === "accessLog" && <AccessLogPage />}
-                {currentPage === "auditLog" && <AuditLogPage />}
-                {currentPage === "errorLog" && <ErrorLogPage />}
-                {currentPage === "replicationLog" && <ReplicationLogPage />}
+                {currentPage === "Log" && <LogPage />}
                 {currentPage === "serverStatus" && <ServerStatusPage />}
                 {/*{currentPage === "monitorInfo" && <MonitorInfoPage />}*/}
                 {currentPage === "monitorInfo" && (

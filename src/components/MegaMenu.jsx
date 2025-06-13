@@ -48,10 +48,7 @@ const MegaMenu = ({
         },
         {
             id: "log", title: "로그", subItems: [
-                { name: "Access 로그", page: "accessLog" },
-                { name: "Audit 로그", page: "auditLog" },
-                { name: "Error 로그", page: "errorLog" },
-                { name: "Replication 로그", page: "replicationLog" }]
+                { name: "로그 전체 조회", page: "Log" }]
         },
         {
             id: "schema", title: "스키마", subItems: [
