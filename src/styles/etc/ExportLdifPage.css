@@ -1,39 +1,67 @@
-.export-ldif-container {
-    width: 400px;
-    margin: auto;
-    padding: 20px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
+.export-ldif-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.export-ldif-content {
+    width: 500px;
     background: #f9f9f9;
-    text-align: center;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.25);
+    position: relative;
 }
 
-h2 {
-    margin-bottom: 20px;
+.export-ldif-content h2 {
+    margin-top: 0px;
+    margin-bottom: 15px;
 }
 
-label {
+.modal-close-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    color: #555;
+    cursor: pointer;
+}
+
+.form-group-export {
+    margin-bottom: 15px;
+}
+
+.form-group-export label {
     display: block;
     font-weight: bold;
-    margin-top: 10px;
+    margin-bottom: 5px;
 }
 
-input {
+.form-group-export input {
     width: 100%;
     padding: 8px;
-    margin: 5px 0;
-    border: 1px solid #ddd;
+    border: 1px solid #ccc;
     border-radius: 4px;
 }
 
 button {
-    margin-top: 15px;
-    padding: 10px 15px;
+    width: 100%;
+    padding: 10px;
     background: #007bff;
     color: white;
     border: none;
     border-radius: 5px;
     cursor: pointer;
+    margin-top: 10px;
 }
 
 button:disabled {
@@ -44,4 +72,5 @@ button:disabled {
 .export-message {
     margin-top: 15px;
     font-weight: bold;
+    white-space: pre-wrap;
 }

@@ -64,6 +64,9 @@ const DashboardPage = () => {
     const [showAttributeTypeDeleteModal, setShowAttributeTypeDeleteModal] = useState(false);
     const [showAttributeTypeBatchRegisterModal, setShowAttributeTypeBatchRegisterModal] = useState(false);
 
+    // Export, Import 연결
+    const [showExportLdifModal, setShowExportLdifModal] = useState(false);
+    const [showImportLdifModal, setShowImportLdifModal] = useState(false);
 
 
     const [selectedDN, setSelectedDN] = useState(null);
@@ -93,6 +96,8 @@ const DashboardPage = () => {
                         setShowRegisterAttributeTypeModal={setShowRegisterAttributeTypeModal}
                         setShowAttributeTypeDeleteModal={setShowAttributeTypeDeleteModal}
                         setShowAttributeTypeBatchRegisterModal={setShowAttributeTypeBatchRegisterModal}
+                        setShowExportLdifModal={setShowExportLdifModal}
+                        setShowImportLdifModal={setShowImportLdifModal}
                     /> {/* 메뉴 클릭 시 페이지 변경 */}
                 </div>
 
@@ -254,6 +259,20 @@ const DashboardPage = () => {
             {showAttributeTypeBatchRegisterModal && (
                 <AttributeTypeBatchRegisterPage onClose={() => setShowAttributeTypeBatchRegisterModal(false)} />
             )}
+
+            {/*etc Menu 관련 설정*/}
+            {showExportLdifModal && (
+                <ExportLdifPage
+                    open={showExportLdifModal}
+                    onClose={() => setShowExportLdifModal(false)}
+                />
+            )}
+            {showImportLdifModal && (
+                <ImportLdifPage
+                    open={showImportLdifModal}
+                    onClose={() => setShowImportLdifModal(false)} />
+            )}
+
 
             {/* FNB (하단 푸터) */}
             <div className="fnb">
