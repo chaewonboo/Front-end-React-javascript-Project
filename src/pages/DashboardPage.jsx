@@ -24,9 +24,6 @@ import AttributeTypeBatchRegisterPage from "./schema/AttributeTypeBatchRegisterP
 import AttributeTypeDeletePage from "./schema/AttributeTypeDeletePage";
 
 import LogPage from "./log/LogPage";
-import AuditLogPage from "./log/AuditLogPage";
-import ErrorLogPage from "./log/ErrorLogPage";
-import ReplicationLogPage from "./log/ReplicationLogPage";
 
 import ServerStatusPage from "./monitor/ServerStatusPage";
 import MonitorInfoPage from "./monitor/MonitorInfoPage";
