@@ -1,10 +1,61 @@
 import React, { useEffect, useState } from "react";
 import "../../styles/sync/SyncSearchPage.css";
-import { fetchSyncConfigs } from "../../api/syncApi";
+import { fetchSyncConfigs, updateSyncConfig, runSyncJob } from "../../api/syncApi";
+
+
+
+
+const parseQuartzCron = (cron) => {
+    // Quart Cron 공식 날짜 변경 함수 정의
+    if (!cron) {
+        return "CRON 없음"
+    };
+    const parts = cron.trim().split(" ");
+    if (parts.length < 6) {
+        return "형식 오류"
+    };
+
+    const [sec, min, hour, day, month, weekday] = parts;
+    const pad = (n) => n.padStart?.(2, "0") ?? n;
+    const time = `${pad(hour)}시 ${pad(min)}분 ${pad(sec)}초`;
+
+    let dateDesc = "";
+
+    if (day !== "?" && day !== "*" && weekday === "?") {
+        // 특정 일자 (e.g., 1일마다)
+        dateDesc = `매월 ${day}일`;
+    } else if (day === "*" && weekday === "?") {
+        // 매일 조건 추가
+        dateDesc = `매일`;
+    } else if (day === "?" && weekday !== "?") {
+        // 요일 조건 추가
+        const weekdays = {
+            "1": "일요일",
+            "2": "월요일",
+            "3": "화요일",
+            "4": "수요일",
+            "5": "목요일",
+            "6": "금요일",
+            "7": "토요일"
+        };
+        dateDesc = `매주 ${weekdays[weekday] || weekday}`;
+    } else if (day !== "?" && weekday !== "?") {
+        dateDesc = `날짜 조건 충돌`;
+    } else {
+        dateDesc = `스케줄 조건 해석 불가`;
+    }
+
+    if (month !== "*") {
+        dateDesc = `${month}월 ${dateDesc}`;
+    }
+    return `${dateDesc} ${time}`;
+};
+
 
 const SyncSearchPage = () => {
     const [syncList, setSyncList] = useState([]);
     const [error, setError] = useState("");
+    const [syncResults, setSyncResults] = useState({})
 
     useEffect(() => {
         const loadData = async () => {
@@ -18,6 +69,42 @@ const SyncSearchPage = () => {
         loadData();
     }, []);
 
+    const handleRunNow = async (systemName) => {
+        try {
+            const result = await runSyncJob({ systemName, runNow: true });
+            setSyncResults(prev => ({ ...prev, [systemName]: "성공" }));
+        } catch (error) {
+            setSyncResults(prev => ({ ...prev, [systemName]: "실패" }));
+        }
+    };
+
+    const handleToggleActive = async (item) => {
+        const originalAttrs = item.attributes;
+        const newIsActive = originalAttrs?.isActive === "true" ? "false" : "true";
+
+        // attributes를 [{key: value}] 형식으로 변환
+        const newAttributes = Object.entries(originalAttrs).map(([key, value]) => {
+            if (key === "isActive") {
+                return { [key]: newIsActive };
+            }
+            return { [key]: value };
+        });
+
+        const updatePayload = {
+            dn: item.dn,
+            attributes: newAttributes
+        };
+
+        try {
+            await updateSyncConfig(updatePayload);
+            // 상태 반영을 위해 다시 fetch
+            const data = await fetchSyncConfigs();
+            setSyncList(data);
+        } catch (error) {
+            alert("상태 변경 실패: " + error.message);
+        }
+    };
+
     return (
         <div className="sync-search-container">
             <h2>등록된 Sync 정보 목록</h2>
@@ -25,11 +112,11 @@ const SyncSearchPage = () => {
             <table>
                 <thead>
                     <tr>
-                        <th>System Name</th>
-                        <th>Cron</th>
+                        <th>시스템명</th>
+                        <th>연동 주기</th>
                         <th>최근연동일시</th>
                         <th>연동결과</th>
-                        <th>사용 여부</th>
+                        <th>상태</th>
                         <th>Action</th>
                         <th>즉시실행</th>
                         <th>로그</th>
@@ -43,25 +130,37 @@ const SyncSearchPage = () => {
                     </tr>
                 </thead>
                 <tbody>
-                    {syncList.map((item, index) => (
-                        <tr key={index}>
-                            <td>{item.attributes?.systemName || ""}</td>
-                            <td>{item.attributes?.cron || ""}</td>
-                            <td>{"시간들어가야함"}</td>
-                            <td>{"api 성공 여부 들어가야함"}</td>
-                            <td>{item.attributes?.isActive === "true" ? "활성화" : "비활성화"}</td>
-                            <td>{"on/off 들어가야함"}</td>
-                            <td>{"즉시실행 버튼 기능 추가"}</td>
-                            <td>{"로그 기능"}</td>
-                            <td>{"초기화 기능"}</td>
-                            <td>{"정보 버튼 추가"}</td>
-                            <td>{item.attributes?.dbType || ""}</td>
-                            <td>{item.attributes?.dbDriver || ""}</td>
-                            <td>{item.attributes?.dbHost || ""}</td>
-                            <td>{item.attributes?.dbPort || ""}</td>
-                            <td>{item.attributes?.dbName || ""}</td>
-                        </tr>
-                    ))}
+                    {syncList.map((item, index) => {
+                        const systemName = item.attributes?.systemName;
+
+                        return (
+                            <tr key={index}>
+                                <td>{systemName || ""}</td>
+                                <td>{parseQuartzCron(item.attributes?.cron)}</td>
+                                <td>{item.attributes?.updatedAt || ""}</td>
+                                <td>{syncResults[systemName] || ""}</td>
+                                <td>{item.attributes?.isActive === "true" ? "on" : "off"}</td>
+                                <td>
+                                    <button className="action-btn" onClick={() => handleToggleActive(item)}>
+                                        {item.attributes?.isActive === "true" ? "OFF" : "ON"}
+                                    </button>
+                                </td>
+                                <td>
+                                    <button className="run-btn" onClick={() => handleRunNow(systemName)}>
+                                        즉시실행
+                                    </button>
+                                </td>
+                                <td>{"로그 기능"}</td>
+                                <td>{"초기화 기능"}</td>
+                                <td>{"정보 버튼 추가"}</td>
+                                <td>{item.attributes?.dbType || ""}</td>
+                                <td>{item.attributes?.dbDriver || ""}</td>
+                                <td>{item.attributes?.dbHost || ""}</td>
+                                <td>{item.attributes?.dbPort || ""}</td>
+                                <td>{item.attributes?.dbName || ""}</td>
+                            </tr>
+                        );
+                    })}
                 </tbody>
             </table>
         </div>

@@ -23,3 +23,13 @@ th {
     color: red;
     font-weight: bold;
 }
+
+.action-btn {
+    background-color: grey;
+    color: white;
+}
+
+.run-btn {
+    background-color: grey;
+    color: white;
+}
