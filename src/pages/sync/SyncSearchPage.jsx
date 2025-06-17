@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "../../styles/sync/SyncSearchPage.css";
 import { fetchSyncConfigs, updateSyncConfig, runSyncJob } from "../../api/syncApi";
-
+import SyncInfoPage from "./SyncInfoPage";
 
 
 
@@ -30,13 +30,8 @@ const parseQuartzCron = (cron) => {
     } else if (day === "?" && weekday !== "?") {
         // 요일 조건 추가
         const weekdays = {
-            "1": "일요일",
-            "2": "월요일",
-            "3": "화요일",
-            "4": "수요일",
-            "5": "목요일",
-            "6": "금요일",
-            "7": "토요일"
+            "1": "일요일", "2": "월요일", "3": "화요일", "4": "수요일",
+            "5": "목요일", "6": "금요일", "7": "토요일"
         };
         dateDesc = `매주 ${weekdays[weekday] || weekday}`;
     } else if (day !== "?" && weekday !== "?") {
@@ -51,11 +46,18 @@ const parseQuartzCron = (cron) => {
     return `${dateDesc} ${time}`;
 };
 
+const formatDateTime = (rawDateTime) => {
+    if (!rawDateTime) return "";
+    const [date, timeWithNano] = rawDateTime.split("T");
+    const time = timeWithNano?.split(".")[0]; // 소수점 이하 제거
+    return `${date} ${time}`;
+};
 
 const SyncSearchPage = () => {
     const [syncList, setSyncList] = useState([]);
     const [error, setError] = useState("");
     const [syncResults, setSyncResults] = useState({})
+    const [modalItem, setModalItem] = useState(null);
 
     useEffect(() => {
         const loadData = async () => {
@@ -107,7 +109,7 @@ const SyncSearchPage = () => {
 
     return (
         <div className="sync-search-container">
-            <h2>등록된 Sync 정보 목록</h2>
+            <h2>배포시스템 관리</h2>
             {error && <p className="error">{error}</p>}
             <table>
                 <thead>
@@ -122,11 +124,6 @@ const SyncSearchPage = () => {
                         <th>로그</th>
                         <th>초기화</th>
                         <th>정보</th>
-                        <th>DB Type</th>
-                        <th>DB Driver</th>
-                        <th>Host</th>
-                        <th>Port</th>
-                        <th>DB Name</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -137,11 +134,14 @@ const SyncSearchPage = () => {
                             <tr key={index}>
                                 <td>{systemName || ""}</td>
                                 <td>{parseQuartzCron(item.attributes?.cron)}</td>
-                                <td>{item.attributes?.updatedAt || ""}</td>
+                                <td>{formatDateTime(item.attributes?.updatedAt)}</td>
                                 <td>{syncResults[systemName] || ""}</td>
                                 <td>{item.attributes?.isActive === "true" ? "on" : "off"}</td>
                                 <td>
-                                    <button className="action-btn" onClick={() => handleToggleActive(item)}>
+                                    <button
+                                        className={item.attributes?.isActive === "true" ? "action-btn-on" : "action-btn-off"}
+                                        onClick={() => handleToggleActive(item)}
+                                    >
                                         {item.attributes?.isActive === "true" ? "OFF" : "ON"}
                                     </button>
                                 </td>
@@ -152,17 +152,15 @@ const SyncSearchPage = () => {
                                 </td>
                                 <td>{"로그 기능"}</td>
                                 <td>{"초기화 기능"}</td>
-                                <td>{"정보 버튼 추가"}</td>
-                                <td>{item.attributes?.dbType || ""}</td>
-                                <td>{item.attributes?.dbDriver || ""}</td>
-                                <td>{item.attributes?.dbHost || ""}</td>
-                                <td>{item.attributes?.dbPort || ""}</td>
-                                <td>{item.attributes?.dbName || ""}</td>
+                                <td>
+                                    <button className="info-btn" onClick={() => setModalItem(item)}>정보</button>
+                                </td>
                             </tr>
                         );
                     })}
                 </tbody>
             </table>
+            {modalItem && <SyncInfoPage item={modalItem} onClose={() => setModalItem(null)} />}
         </div>
     );
 };

@@ -2,6 +2,10 @@
     padding: 20px;
 }
 
+.sync-search-container h2 {
+    margin-bottom: 15px;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
@@ -24,12 +28,26 @@ th {
     font-weight: bold;
 }
 
-.action-btn {
-    background-color: grey;
+.action-btn-on {
+    margin-top: 0px;
+    background-color: green;
+    color: white;
+}
+
+.action-btn-off {
+    margin-top: 0px;
+    background-color: red;
     color: white;
 }
 
 .run-btn {
+    margin-top: 0px;
+    background-color: grey;
+    color: white;
+}
+
+.info-btn {
+    margin-top: 0px;
     background-color: grey;
     color: white;
 }
