@@ -26,26 +26,40 @@ const SyncSearchPage = () => {
                 <thead>
                     <tr>
                         <th>System Name</th>
+                        <th>Cron</th>
+                        <th>최근연동일시</th>
+                        <th>연동결과</th>
+                        <th>사용 여부</th>
+                        <th>Action</th>
+                        <th>즉시실행</th>
+                        <th>로그</th>
+                        <th>초기화</th>
+                        <th>정보</th>
                         <th>DB Type</th>
                         <th>DB Driver</th>
                         <th>Host</th>
                         <th>Port</th>
                         <th>DB Name</th>
-                        <th>Cron</th>
-                        <th>사용 여부</th>
                     </tr>
                 </thead>
                 <tbody>
                     {syncList.map((item, index) => (
                         <tr key={index}>
                             <td>{item.attributes?.systemName || ""}</td>
+                            <td>{item.attributes?.cron || ""}</td>
+                            <td>{"시간들어가야함"}</td>
+                            <td>{"api 성공 여부 들어가야함"}</td>
+                            <td>{item.attributes?.isActive === "true" ? "활성화" : "비활성화"}</td>
+                            <td>{"on/off 들어가야함"}</td>
+                            <td>{"즉시실행 버튼 기능 추가"}</td>
+                            <td>{"로그 기능"}</td>
+                            <td>{"초기화 기능"}</td>
+                            <td>{"정보 버튼 추가"}</td>
                             <td>{item.attributes?.dbType || ""}</td>
                             <td>{item.attributes?.dbDriver || ""}</td>
                             <td>{item.attributes?.dbHost || ""}</td>
                             <td>{item.attributes?.dbPort || ""}</td>
                             <td>{item.attributes?.dbName || ""}</td>
-                            <td>{item.attributes?.cron || ""}</td>
-                            <td>{item.attributes?.isActive === "true" ? "활성화" : "비활성화"}</td>
                         </tr>
                     ))}
                 </tbody>
