@@ -6,6 +6,7 @@ import { FaPlusSquare, FaMinusSquare, FaEdit, FaInfoCircle } from "react-icons/f
 import { FaRunning } from "react-icons/fa";
 import SyncInfoRegisterPage from "./SyncInfoRegisterPage";
 import SyncMapRegisterPage from "./SyncMapRegisterPage";
+import SyncConfigUpdatePage from "./SyncConfigUpdatePage";
 
 const parseQuartzCron = (cron) => {
     // Quart Cron 공식 날짜 변경 함수 정의
@@ -62,7 +63,7 @@ const SyncSearchPage = () => {
     const [modalItem, setModalItem] = useState(null);
     const [showRegisterModal, setShowRegisterModal] = useState(false);
     const [showMapRegisterModal, setShowMapRegisterModal] = useState(false);
-
+    const [showUpdateModal, setShowUpdateModal] = useState(false);
 
     useEffect(() => {
         const loadData = async () => {
@@ -122,7 +123,9 @@ const SyncSearchPage = () => {
                 <button className="icon-btn" onClick={() => setShowMapRegisterModal(true)}>
                     <FaMinusSquare /> Mapping 등록
                 </button>
-                <button className="icon-btn"><FaEdit /> Sync 수정</button>
+                <button className="icon-btn" onClick={() => setShowUpdateModal(true)}>
+                    <FaEdit /> Sync 수정
+                </button>
                 <button className="icon-btn"><FaRunning /> Sync Run</button>
                 <button className="icon-btn"><FaInfoCircle /> 정보</button>
             </div>
@@ -184,6 +187,9 @@ const SyncSearchPage = () => {
             )}
             {showMapRegisterModal && (
                 <SyncMapRegisterPage onClose={() => setShowMapRegisterModal(false)} />
+            )}
+            {showUpdateModal && (
+                <SyncConfigUpdatePage onClose={() => setShowUpdateModal(false)} />
             )}
         </div>
     );

@@ -72,6 +72,7 @@ const DashboardPage = () => {
     // Sync 연결
     const [showSyncInfoRegisterModal, setShowSyncInfoRegisterModal] = useState(false);
     const [showSyncMapRegisterModal, setShowSyncMapRegisterModal] = useState(false);
+    const [showSyncConfigUpdateModal, setShowSyncConfigUpdateModal] = useState(false);
 
     const [selectedDN, setSelectedDN] = useState(null);
 
@@ -104,6 +105,7 @@ const DashboardPage = () => {
                         setShowImportLdifModal={setShowImportLdifModal}
                         setShowSyncInfoRegisterModal={setShowSyncInfoRegisterModal}
                         setShowSyncMapRegisterModal={setShowSyncMapRegisterModal}
+                        setShowSyncConfigUpdateModal={setShowSyncConfigUpdateModal}
                     /> {/* 메뉴 클릭 시 페이지 변경 */}
                 </div>
 
@@ -286,7 +288,9 @@ const DashboardPage = () => {
             {showSyncMapRegisterModal && (
                 <SyncMapRegisterPage onClose={() => setShowSyncMapRegisterModal(false)} />
             )}
-
+            {showSyncConfigUpdateModal && (
+                <SyncConfigUpdatePage onClose={() => setShowSyncConfigUpdateModal(false)} />
+            )}
 
             {/* FNB (하단 푸터) */}
             <div className="fnb">
