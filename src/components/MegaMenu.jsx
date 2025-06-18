@@ -21,7 +21,8 @@ const MegaMenu = ({
     setShowAttributeTypeDeleteModal,
     setShowAttributeTypeBatchRegisterModal,
     setShowExportLdifModal,
-    setShowImportLdifModal
+    setShowImportLdifModal,
+    setShowSyncInfoRegisterModal
 }) => { // setCurrentPage 받기
     const [activeMenu, setActiveMenu] = useState(null);
 
@@ -64,7 +65,7 @@ const MegaMenu = ({
         },
         {
             id: "sync", title: "Sync", subItems: [
-                { name: "Sync 검색", page: "syncSearch" },
+                { name: "배포시스템 관리", page: "syncSearch" },
                 { name: "Sync 정보 등록", page: "syncInfoRegister" },
                 { name: "Sync 매핑 등록", page: "syncMapRegister" },
                 { name: "Sync 설정 수정", page: "syncConfigUpdate" },
@@ -138,6 +139,8 @@ const MegaMenu = ({
                                             setShowExportLdifModal(true);
                                         } else if (sub.page === "importLdif") {
                                             setShowImportLdifModal(true);
+                                        } else if (sub.page === "syncInfoRegister") {
+                                            setShowSyncInfoRegisterModal(true);
                                         } else {
                                             setCurrentPage(sub.page); // 그 외에는 페이지 전환
                                         }

@@ -2,8 +2,10 @@ import React, { useEffect, useState } from "react";
 import "../../styles/sync/SyncSearchPage.css";
 import { fetchSyncConfigs, updateSyncConfig, runSyncJob } from "../../api/syncApi";
 import SyncInfoPage from "./SyncInfoPage";
-
-
+import { FaPlusSquare, FaMinusSquare, FaEdit, FaInfoCircle } from "react-icons/fa";
+import { FaRunning } from "react-icons/fa";
+import SyncInfoRegisterPage from "./SyncInfoRegisterPage";
+import { IoIosCloseCircleOutline } from "react-icons/io";
 
 const parseQuartzCron = (cron) => {
     // Quart Cron 공식 날짜 변경 함수 정의
@@ -58,6 +60,8 @@ const SyncSearchPage = () => {
     const [error, setError] = useState("");
     const [syncResults, setSyncResults] = useState({})
     const [modalItem, setModalItem] = useState(null);
+    const [showRegisterModal, setShowRegisterModal] = useState(false);
+
 
     useEffect(() => {
         const loadData = async () => {
@@ -110,6 +114,15 @@ const SyncSearchPage = () => {
     return (
         <div className="sync-search-container">
             <h2>배포시스템 관리</h2>
+            <div className="button-icon-group">
+                <button className="icon-btn" onClick={() => setShowRegisterModal(true)}>
+                    <FaPlusSquare /> Sync 등록
+                </button>
+                <button className="icon-btn"><FaMinusSquare /> Mapping 등록</button>
+                <button className="icon-btn"><FaEdit /> Sync 수정</button>
+                <button className="icon-btn"><FaRunning /> Sync Run</button>
+                <button className="icon-btn"><FaInfoCircle /> 정보</button>
+            </div>
             {error && <p className="error">{error}</p>}
             <table>
                 <thead>
@@ -161,8 +174,14 @@ const SyncSearchPage = () => {
                 </tbody>
             </table>
             {modalItem && <SyncInfoPage item={modalItem} onClose={() => setModalItem(null)} />}
+
+            {showRegisterModal && (
+                <SyncInfoRegisterPage onClose={() => setShowRegisterModal(false)} />
+            )}
         </div>
     );
 };
+
+
 
 export default SyncSearchPage;

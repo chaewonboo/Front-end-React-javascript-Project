@@ -51,3 +51,32 @@ th {
     background-color: grey;
     color: white;
 }
+
+.button-icon-group {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    /* 왼쪽 정렬 */
+}
+
+.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    font-size: 15px;
+    background-color: black;
+    color: white;
+    padding: 2px 6px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+
+    width: auto;
+    min-width: unset;
+    max-width: unset;
+}
+
+.icon-btn svg {
+    margin-right: 4px;
+    font-size: 14px;
+}

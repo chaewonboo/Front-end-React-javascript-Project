@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "../styles/DashboardPage.css";
 import { FaCog, FaUser } from "react-icons/fa";
+import { IoIosCloseCircleOutline } from "react-icons/io";
 import MegaMenu from "../components/MegaMenu"; // MegaMenu 추가
 
 import EntrySearchPage from "./entry/EntrySearchPage";
@@ -68,6 +69,8 @@ const DashboardPage = () => {
     const [showExportLdifModal, setShowExportLdifModal] = useState(false);
     const [showImportLdifModal, setShowImportLdifModal] = useState(false);
 
+    // Sync 연결
+    const [showSyncInfoRegisterModal, setShowSyncInfoRegisterModal] = useState(false);
 
     const [selectedDN, setSelectedDN] = useState(null);
 
@@ -98,6 +101,7 @@ const DashboardPage = () => {
                         setShowAttributeTypeBatchRegisterModal={setShowAttributeTypeBatchRegisterModal}
                         setShowExportLdifModal={setShowExportLdifModal}
                         setShowImportLdifModal={setShowImportLdifModal}
+                        setShowSyncInfoRegisterModal={setShowSyncInfoRegisterModal}
                     /> {/* 메뉴 클릭 시 페이지 변경 */}
                 </div>
 
@@ -271,6 +275,11 @@ const DashboardPage = () => {
                 <ImportLdifPage
                     open={showImportLdifModal}
                     onClose={() => setShowImportLdifModal(false)} />
+            )}
+
+            {/*sync Menu 관련 설정*/}
+            {showSyncInfoRegisterModal && (
+                <SyncInfoRegisterPage onClose={() => setShowSyncInfoRegisterModal(false)} />
             )}
 
 
