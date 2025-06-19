@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "../../styles/sync/SyncSearchPage.css";
-import { fetchSyncConfigs, updateSyncConfig, runSyncJob } from "../../api/syncApi";
+import { fetchSyncConfigs, updateSyncConfig, runSyncJob, initializeSyncConfig } from "../../api/syncApi";
 import SyncInfoPage from "./SyncInfoPage";
 import { FaPlusSquare, FaMinusSquare, FaEdit, FaInfoCircle } from "react-icons/fa";
 import { FaRunning } from "react-icons/fa";
@@ -78,6 +78,22 @@ const SyncSearchPage = () => {
         };
         loadData();
     }, []);
+
+    const handleInitialize = async (dn) => {
+        if (!window.confirm("정말 초기화 하시겠습니까?")) return;
+
+        try {
+            const result = await initializeSyncConfig(dn);
+            alert("초기화 성공: " + result);
+
+            // 데이터 새로고침
+            const updatedList = await fetchSyncConfigs();
+            setSyncList(updatedList);
+        } catch (error) {
+            alert("초기화 실패: " + error.message);
+        }
+    };
+
 
     const handleRunNow = async (systemName) => {
         try {
@@ -174,7 +190,11 @@ const SyncSearchPage = () => {
                                     </button>
                                 </td>
                                 <td>{"로그 기능"}</td>
-                                <td>{"초기화 기능"}</td>
+                                <td>
+                                    <button className="initialize-btn" onClick={() => handleInitialize(item.dn)}>
+                                        초기화
+                                    </button>
+                                </td>
                                 <td>
                                     <button className="info-btn" onClick={() => setModalItem(item)}>정보</button>
                                 </td>

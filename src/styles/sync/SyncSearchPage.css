@@ -52,6 +52,12 @@ th {
     color: white;
 }
 
+.initialize-btn {
+    margin-top: 0px;
+    background-color: grey;
+    color: white;
+}
+
 .button-icon-group {
     display: flex;
     gap: 6px;

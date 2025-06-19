@@ -75,3 +75,22 @@ export const updateSyncConfig = async (data) => {
         throw new Error(error.response?.data || "Sync Config 수정 실패");
     }
 };
+
+export const initializeSyncConfig = async (dnValue) => {
+    try {
+        const response = await axios.post(
+            `${BASE_URL}/ldap/sync/initialize`,
+            { dn: dnValue },
+            {
+                headers: {
+                    Authorization: `Bearer ${localStorage.getItem("token")}`,
+                    "Content-Type": "application/json"
+                }
+            }
+        );
+        return response.data;
+    } catch (error) {
+        console.error("Sync 초기화 실패:", error);
+        throw new Error(error.response?.data || "Sync 초기화 실패");
+    }
+};
