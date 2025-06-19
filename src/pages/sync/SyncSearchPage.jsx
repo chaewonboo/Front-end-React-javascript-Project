@@ -7,6 +7,7 @@ import { FaRunning } from "react-icons/fa";
 import SyncInfoRegisterPage from "./SyncInfoRegisterPage";
 import SyncMapRegisterPage from "./SyncMapRegisterPage";
 import SyncConfigUpdatePage from "./SyncConfigUpdatePage";
+import SyncExecutePage from "./SyncExecutePage";
 
 const parseQuartzCron = (cron) => {
     // Quart Cron 공식 날짜 변경 함수 정의
@@ -64,6 +65,7 @@ const SyncSearchPage = () => {
     const [showRegisterModal, setShowRegisterModal] = useState(false);
     const [showMapRegisterModal, setShowMapRegisterModal] = useState(false);
     const [showUpdateModal, setShowUpdateModal] = useState(false);
+    const [showExecuteModal, setShowExecuteModal] = useState(false);
 
     useEffect(() => {
         const loadData = async () => {
@@ -126,7 +128,9 @@ const SyncSearchPage = () => {
                 <button className="icon-btn" onClick={() => setShowUpdateModal(true)}>
                     <FaEdit /> Sync 수정
                 </button>
-                <button className="icon-btn"><FaRunning /> Sync Run</button>
+                <button className="icon-btn" onClick={() => setShowExecuteModal(true)}>
+                    <FaRunning /> Sync Run
+                </button>
                 <button className="icon-btn"><FaInfoCircle /> 정보</button>
             </div>
             {error && <p className="error">{error}</p>}
@@ -190,6 +194,9 @@ const SyncSearchPage = () => {
             )}
             {showUpdateModal && (
                 <SyncConfigUpdatePage onClose={() => setShowUpdateModal(false)} />
+            )}
+            {showExecuteModal && (
+                <SyncExecutePage onClose={() => setShowExecuteModal(false)} />
             )}
         </div>
     );

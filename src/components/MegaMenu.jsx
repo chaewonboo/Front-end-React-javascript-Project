@@ -24,7 +24,8 @@ const MegaMenu = ({
     setShowImportLdifModal,
     setShowSyncInfoRegisterModal,
     setShowSyncMapRegisterModal,
-    setShowSyncConfigUpdateModal
+    setShowSyncConfigUpdateModal,
+    setShowSyncExecuteModal
 }) => { // setCurrentPage 받기
     const [activeMenu, setActiveMenu] = useState(null);
 
@@ -147,6 +148,8 @@ const MegaMenu = ({
                                             setShowSyncMapRegisterModal(true);
                                         } else if (sub.page === "syncConfigUpdate") {
                                             setShowSyncConfigUpdateModal(true);
+                                        } else if (sub.page === "syncExecute") {
+                                            setShowSyncExecuteModal(true);
                                         } else {
                                             setCurrentPage(sub.page); // 그 외에는 페이지 전환
                                         }
