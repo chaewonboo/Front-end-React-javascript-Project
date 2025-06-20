@@ -98,9 +98,9 @@ const SyncSearchPage = () => {
     const handleRunNow = async (systemName) => {
         try {
             const result = await runSyncJob({ systemName, runNow: true });
-            setSyncResults(prev => ({ ...prev, [systemName]: "성공" }));
+            setSyncResults(prev => ({ ...prev, [systemName]: result || "성공" }));
         } catch (error) {
-            setSyncResults(prev => ({ ...prev, [systemName]: "실패" }));
+            setSyncResults(prev => ({ ...prev, [systemName]: error.message || "실패" }));
         }
     };
 
@@ -189,7 +189,11 @@ const SyncSearchPage = () => {
                                         즉시실행
                                     </button>
                                 </td>
-                                <td>{"로그 기능"}</td>
+                                <td>
+                                    <button className="log-btn">
+                                        로그 기능
+                                    </button>
+                                </td>
                                 <td>
                                     <button className="initialize-btn" onClick={() => handleInitialize(item.dn)}>
                                         초기화

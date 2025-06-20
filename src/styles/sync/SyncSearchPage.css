@@ -52,6 +52,12 @@ th {
     color: white;
 }
 
+.log-btn {
+    margin-top: 0px;
+    background-color: grey;
+    color: white;
+}
+
 .initialize-btn {
     margin-top: 0px;
     background-color: grey;
