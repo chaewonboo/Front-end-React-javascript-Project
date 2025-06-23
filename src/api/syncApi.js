@@ -94,3 +94,19 @@ export const initializeSyncConfig = async (dnValue) => {
         throw new Error(error.response?.data || "Sync 초기화 실패");
     }
 };
+
+
+export const fetchSyncLog = async (systemName) => {
+    try {
+        const response = await axios.post(`${BASE_URL}/ldap/sync/log`, { systemName }, {
+            headers: {
+                Authorization: `Bearer ${localStorage.getItem("token")}`,
+                "Content-Type": "application/json"
+            }
+        });
+        return response.data;
+    } catch (error) {
+        console.error("로그 조회 실패:", error);
+        throw new Error(error.response?.data || "로그 조회 실패");
+    }
+};

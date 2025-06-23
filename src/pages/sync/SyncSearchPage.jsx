@@ -8,6 +8,7 @@ import SyncInfoRegisterPage from "./SyncInfoRegisterPage";
 import SyncMapRegisterPage from "./SyncMapRegisterPage";
 import SyncConfigUpdatePage from "./SyncConfigUpdatePage";
 import SyncExecutePage from "./SyncExecutePage";
+import SyncLogPage from "./SyncLogPage";
 
 const parseQuartzCron = (cron) => {
     // Quart Cron 공식 날짜 변경 함수 정의
@@ -66,6 +67,7 @@ const SyncSearchPage = () => {
     const [showMapRegisterModal, setShowMapRegisterModal] = useState(false);
     const [showUpdateModal, setShowUpdateModal] = useState(false);
     const [showExecuteModal, setShowExecuteModal] = useState(false);
+    const [logSystemName, setLogSystemName] = useState(null);
 
     useEffect(() => {
         const loadData = async () => {
@@ -190,7 +192,7 @@ const SyncSearchPage = () => {
                                     </button>
                                 </td>
                                 <td>
-                                    <button className="log-btn">
+                                    <button className="log-btn" onClick={() => setLogSystemName(systemName)}>
                                         로그 기능
                                     </button>
                                 </td>
@@ -221,6 +223,9 @@ const SyncSearchPage = () => {
             )}
             {showExecuteModal && (
                 <SyncExecutePage onClose={() => setShowExecuteModal(false)} />
+            )}
+            {logSystemName && (
+                <SyncLogPage systemName={logSystemName} onClose={() => setLogSystemName(null)} />
             )}
         </div>
     );
