@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from "react";
 import "../../styles/log/LogPage.css";
+import LogContentModal from "./LogContentModal";
+
 import {
     fetchAccessLogs,
     fetchAuditLogs,
     fetchErrorLogs,
     fetchReplicationLogs,
+    fetchLogContent,
 } from "../../api/logApi";
 
 const TABS = {
@@ -20,6 +23,10 @@ const AccessLogPage = () => {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
 
+    const [modalVisible, setModalVisible] = useState(false);
+    const [selectedLogFile, setSelectedLogFile] = useState("");
+    const [logContent, setLogContent] = useState("");
+
     const loadLogs = async (tab) => {
         setLoading(true);
         setError(null);
@@ -30,6 +37,17 @@ const AccessLogPage = () => {
             setError(err.message);
         } finally {
             setLoading(false);
+        }
+    };
+
+    const openLogContent = async (filename) => {
+        try {
+            const result = await fetchLogContent(selectedTab, filename);
+            setSelectedLogFile(filename);
+            setLogContent(result.content);
+            setModalVisible(true);
+        } catch (err) {
+            setError("로그 내용을 불러오지 못했습니다.");
         }
     };
 
@@ -59,11 +77,21 @@ const AccessLogPage = () => {
             ) : logs.length > 0 ? (
                 <ul className="log-list">
                     {logs.map((log, index) => (
-                        <li key={index}>{log}</li>
+                        <li key={index} onClick={() => openLogContent(log)}>
+                            {log}
+                        </li>
                     ))}
                 </ul>
             ) : (
                 <p>로그 파일이 없습니다.</p>
+            )}
+
+            {modalVisible && (
+                <LogContentModal
+                    filename={selectedLogFile}
+                    content={logContent}
+                    onClose={() => setModalVisible(false)}
+                />
             )}
         </div>
     );

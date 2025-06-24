@@ -1,0 +1,41 @@
+.log-content-modal {
+    position: fixed;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    max-height: 80%;
+    background: #fff;
+    border: 2px solid #444;
+    border-radius: 10px;
+    padding: 20px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.log-content-modal h3 {
+    margin-top: 0px;
+    margin-bottom: 15px;
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.log-content-box {
+    white-space: pre-wrap;
+    font-family: monospace;
+    font-size: 13px;
+    max-height: 500px;
+    overflow-y: auto;
+    margin-top: 10px;
+    background-color: #f3f3f3;
+    padding: 10px;
+    border-radius: 4px;
+}

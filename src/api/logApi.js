@@ -57,3 +57,18 @@ export const fetchReplicationLogs = async () => {
         return { logFiles: [] }; // 에러 발생 시 빈 배열 반환
     }
 };
+
+export const fetchLogContent = async (type, filename) => {
+    try {
+        const response = await axios.get(`${BASE_URL}/ldap/logs/content`, {
+            headers: {
+                Authorization: `Bearer ${localStorage.getItem("token")}`,
+            },
+            params: { type, filename },
+        });
+        return response.data;
+    } catch (error) {
+        console.error("로그 파일 내용 조회 실패:", error);
+        throw new Error(error.response?.data || "로그 파일 조회 실패");
+    }
+};
