@@ -5,6 +5,7 @@ import Button from "../components/Button"; // Button 불러오기
 import { FaUser, FaLock } from "react-icons/fa";
 import { login } from "../api/auth"; // 로그인 API 함수 가져오기
 import "../styles/LoginPage.css";
+import loginLogo from "../assets/images/RGB_ Chakan LDAP Suite-02.svg";
 
 const LoginPage = () => {
     // useState를 이용해 username과 password 상태를 추가
@@ -30,10 +31,10 @@ const LoginPage = () => {
         <div className="login-container">
             <div className="login-box">
                 <div className="login-header">
-                    <p>제품 이미지 들어갈 예정</p>
+                    <img src={loginLogo} alt="Chakan LDAP Logo" className="login-logo" />
                 </div>
                 <h2 className="login-title">로그인</h2>
-                
+
                 <InputField
                     type="text"
                     placeholder="Username"

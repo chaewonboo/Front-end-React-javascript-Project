@@ -38,6 +38,9 @@ import SyncConfigUpdatePage from "./sync/SyncConfigUpdatePage";
 import ExportLdifPage from "./etc/ExportLdifPage";
 import ImportLdifPage from "./etc/ImportLdifPage";
 
+import logoImage from "../assets/images/RGB_ Chakan LDAP Suite-02.svg";
+import dsmentoringLogo from "../assets/images/dsmentoring.svg";
+
 const DashboardPage = () => {
     const [showProfileMenu, setShowProfileMenu] = useState(false);
     // const [currentPage, setCurrentPage] = useState(null);
@@ -82,7 +85,9 @@ const DashboardPage = () => {
             {/* GNB (상단 네비게이션 바) */}
             <div className="gnb">
                 <div className="gnb-left">
-                    <div className="logo-box">제품 이미지</div>
+                    <div className="logo-box">
+                        <img src={logoImage} alt="Chakan LDAP Suite Logo" className="logo-img" />
+                    </div>
                     <MegaMenu
                         setCurrentPage={setCurrentPage}
                         setShowAddAttrModal={setShowAddAttrModal}
@@ -299,7 +304,9 @@ const DashboardPage = () => {
 
             {/* FNB (하단 푸터) */}
             <div className="fnb">
-                <div className="company-logo">회사 로고</div>
+                <div className="company-logo">
+                    <img src={dsmentoringLogo} alt="DSMENTORING Logo" className="footer-logo" />
+                </div>
                 <div className="company-info">
                     <span>Copytightⓒ2025 DSMENTORING Co.,Ltd. All rights reserved</span>
                     <span>13840 경기도 과천시 과천대로7나길 25 10층 | Tel. 02-26261-1530 | tech@dsmentoring.com</span>
