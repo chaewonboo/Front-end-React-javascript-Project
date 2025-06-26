@@ -6,7 +6,7 @@ export const fetchServerStatus = async () => {
     try {
         const response = await axios.get(`${BASE_URL}/ldap/status/server_status`, {
             headers: {
-                "Authorization": `Bearer ${localStorage.getItem("token")}`, // ✅ JWT 인증 추가
+                "Authorization": `Bearer ${localStorage.getItem("token")}`,
             },
         });
         return response.data;

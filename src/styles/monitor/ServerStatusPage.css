@@ -1,44 +1,100 @@
 .server-status-container {
-    width: 700px;
-    margin: auto;
+    width: 90%;
+    max-width: 900px;
+    margin: 20px auto;
     padding: 20px;
     border: 1px solid #ccc;
     border-radius: 8px;
     background: #f9f9f9;
-    text-align: left;
+    box-sizing: border-box;
 }
 
-h2,
-h3 {
+h2 {
     text-align: center;
     margin-bottom: 10px;
 }
 
 h3 {
+    text-align: left;
+    margin-bottom: 15px;
     margin-top: 20px;
     font-size: 18px;
-    color: #333;
+    color: rgb(86, 121, 196);
 }
 
 .server-info p {
     font-size: 16px;
     padding: 5px 0;
+    word-break: break-word;
 }
 
-ul {
-    list-style-type: none;
-    padding: 0;
+.status-dot.enable {
+    color: green;
+    font-weight: bold;
 }
 
-ul li {
-    font-size: 14px;
-    background: white;
-    margin: 2px 0;
-    padding: 5px;
-    border-radius: 4px;
+.status-dot.disable {
+    color: red;
+    font-weight: bold;
 }
 
 .error-message {
     color: red;
     font-weight: bold;
+}
+
+/* 테이블 공통 스타일 */
+.info-table th {
+    width: 33%;
+    white-space: nowrap;
+}
+
+.info-table td {
+    width: 67%;
+}
+
+.info-table,
+.operation-table {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto 20px auto;
+    border-collapse: collapse;
+    table-layout: fixed;
+    word-break: break-word;
+}
+
+.info-table th,
+.operation-table th,
+.info-table td,
+.operation-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.info-table th,
+.operation-table th {
+    background-color: #f0f0f0;
+    font-weight: bold;
+}
+
+.info-table tr:hover,
+.operation-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+@media screen and (max-width: 600px) {
+    .server-status-container {
+        padding: 10px;
+    }
+
+    .info-table,
+    .operation-table {
+        font-size: 13px;
+    }
+
+    .server-info p {
+        font-size: 14px;
+    }
 }
