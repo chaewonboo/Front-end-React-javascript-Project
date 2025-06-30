@@ -39,7 +39,7 @@ const EntryModifyPage = ({ open, onClose, baseDn }) => {
                 <button className="modal-close-btn" onClick={onClose}>
                     <IoIosCloseCircleOutline />
                 </button>
-                <h2>엔트리 수정</h2>
+                <h2>| 엔트리 수정</h2>
                 <div className="form-group-old">
                     <label>기존 RDN (Old RDN)</label>
                     <input

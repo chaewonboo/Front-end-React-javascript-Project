@@ -30,7 +30,7 @@ const ServerStatusPage = () => {
 
     return (
         <div className="server-status-container">
-            <h2>LDAP Server Status</h2>
+            <h2>| LDAP Server Status</h2>
             {loading ? (
                 <p>로딩 중...</p>
             ) : error ? (

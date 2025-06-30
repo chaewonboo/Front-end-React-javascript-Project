@@ -46,7 +46,7 @@ const EntryCopyPage = ({ open, onClose, baseDn }) => {
                 <button className="modal-close-btn" onClick={onClose}>
                     <IoIosCloseCircleOutline />
                 </button>
-                <h2>엔트리 복사</h2>
+                <h2>| 엔트리 복사</h2>
                 <div className="form-group">
                     <label>원본 DN (Original DN)</label>
                     <input

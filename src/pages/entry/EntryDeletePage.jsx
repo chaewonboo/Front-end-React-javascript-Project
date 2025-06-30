@@ -31,7 +31,7 @@ const EntryDeletePage = ({ open, onClose, baseDn }) => {
                 <button className="modal-close-btn" onClick={onClose}>
                     <IoIosCloseCircleOutline size={24} />
                 </button>
-                <h2>엔트리 삭제</h2>
+                <h2>| 엔트리 삭제</h2>
                 <div className="form-group">
                     <label>DN (Distinguished Name)</label>
                     <input

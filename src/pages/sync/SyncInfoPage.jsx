@@ -10,7 +10,7 @@ const SyncInfoPage = ({ item, onClose }) => {
             <button className="modal-close-btn" onClick={onClose}>
                 <IoIosCloseCircleOutline />
             </button>
-            <h2>Sync 상세 정보</h2>
+            <h2>| Sync 상세 정보</h2>
             <ul>
                 {Object.entries(attributes).map(([key, value], idx) => (
                     <li key={idx}><strong>{key}</strong>: {value}</li>

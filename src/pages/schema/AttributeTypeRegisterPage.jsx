@@ -40,7 +40,7 @@ const AttributeTypeRegisterPage = ({ open, onClose }) => {
                 <button className="modal-close-btn" onClick={onClose}>
                     <IoIosCloseCircleOutline />
                 </button>
-                <h2>어트리뷰트 타입 등록</h2>
+                <h2>| 어트리뷰트 타입 등록</h2>
                 <form onSubmit={handleSubmit}>
                     <div className="form-group">
                         <label>OID</label>

@@ -8,7 +8,7 @@ const LogContentModal = ({ filename, content, onClose }) => {
             <button className="modal-close-btn" onClick={onClose}>
                 <IoIosCloseCircleOutline />
             </button>
-            <h3>{filename}</h3>
+            <h3>| {filename}</h3>
             <pre className="log-content-box">{content}</pre>
         </div>
     );

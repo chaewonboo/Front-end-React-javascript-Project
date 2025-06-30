@@ -32,7 +32,7 @@ const DeleteSchemaPage = ({ open, onClose }) => {
                 <button className="modal-close-btn" onClick={onClose}>
                     <IoIosCloseCircleOutline />
                 </button>
-                <h2>스키마 삭제</h2>
+                <h2>| 스키마 삭제</h2>
                 <form onSubmit={handleSubmit}>
                     <div className="form-group">
                         <label>ObjectClass</label>

@@ -61,6 +61,9 @@ const AddAttributePage = ({ selectedDN, onClose, isModal = false }) => {
                 <button className="modal-close-btn" onClick={onClose}>
                     <IoIosCloseCircleOutline />
                 </button>
+                <h2>
+                    | 어트리뷰트 추가
+                </h2>
                 <div className="modal-body">
                     <label htmlFor="attribute-select">속성 선택</label>
                     <div className="dropdown-wrapper">

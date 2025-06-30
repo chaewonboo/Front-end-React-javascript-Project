@@ -1,16 +1,12 @@
-/* 전체 대시보드 컨테이너 */
 .dashboard-container {
     display: grid;
     grid-template-rows: 60px auto 80px;
-    /* GNB 고정, 중앙 가변, FNB 고정 */
     grid-template-columns: 1fr;
-    /* LNB 고정, 메인 컨텐츠 확장 */
     height: 100vh;
     width: 100vw;
     overflow: hidden;
 }
 
-/* GNB (상단 네비게이션 바) */
 .gnb {
     grid-column: span 2;
     background-color: #4285f4;
@@ -25,7 +21,6 @@
     box-sizing: border-box;
 }
 
-/* GNB 왼쪽 (로고 + 네비 메뉴) */
 .gnb-left {
     display: flex;
     align-items: center;
@@ -41,7 +36,6 @@
     text-align: center;
 }
 
-/* 네비게이션 메뉴 */
 .gnb-menu {
     display: none;
 }
@@ -50,7 +44,6 @@
     display: none;
 }
 
-/* GNB 오른쪽 (설정 아이콘 & 프로필) */
 .gnb-right {
     display: flex;
     align-items: center;
@@ -58,7 +51,6 @@
     position: relative;
 }
 
-/* 프로필 컨테이너 */
 .profile-wrapper {
     position: relative;
     display: flex;
@@ -66,11 +58,9 @@
     cursor: pointer;
 }
 
-/* 프로필 메뉴 (로그아웃 & 마이페이지) */
 .profile-menu {
     position: absolute;
     top: 15px;
-    /* 아이콘과 메뉴 간격 최소화 */
     right: 5px;
     background: white;
     border: 1px solid #050505;
@@ -97,13 +87,11 @@
     background: grey;
 }
 
-/* 사람 아이콘과 메뉴 간격 최소화 */
 .profile-icon {
     margin-left: 10px;
 }
 
 
-/* 메인 컨텐츠 영역 */
 .main-content {
     background-color: white;
     color: black;
@@ -112,7 +100,6 @@
     overflow-y: auto;
 }
 
-/* FNB (하단 푸터) */
 .fnb {
     grid-column: span 2;
     background-color: #66bbdd;
@@ -120,9 +107,7 @@
     justify-content: flex-start;
     align-items: center;
     gap: 20px;
-    /* 세로 정렬 중앙 유지 */
     padding: 15px 20px;
-    /* 내부 여백 증가 */
     color: black;
     width: 100%;
     height: 80px;
@@ -133,31 +118,22 @@
 .company-logo {
     background-color: transparent;
     padding: 8px 12px;
-    /* 내부 여백 설정 */
     font-weight: bold;
     width: auto;
-    /* 너비 자동 조정 */
     min-width: 120px;
-    /* 최소 크기 유지 */
     max-width: 150px;
-    /* 최대 크기 설정 */
     height: auto;
-    /* 높이 자동 조정 */
     text-align: center;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 5px;
-    /* 둥근 모서리 */
-    /* 경계선 추가 */
 }
 
-/* 푸터 내부 텍스트 정렬 */
 .company-info {
     display: flex;
     flex-direction: column;
     align-items: left;
-    /* 텍스트를 왼쪽 정렬 */
     font-size: 15px;
     line-height: 1.5;
     color: rgb(64, 65, 66);

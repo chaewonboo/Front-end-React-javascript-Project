@@ -50,7 +50,7 @@ const RegisterSchemaPage = ({ open, onClose }) => {
                 <IoIosCloseCircleOutline />
             </button>
             <div className="schema-register-content">
-                <h2>스키마 등록</h2>
+                <h2>| 스키마 등록</h2>
                 <form onSubmit={handleSubmit}>
                     <div className="form-group">
                         <label>OID</label>

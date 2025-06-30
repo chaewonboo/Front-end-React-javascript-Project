@@ -23,7 +23,7 @@ const AllSchemaSearchPage = ({ open, onClose }) => {
                 <button className="modal-close-btn" onClick={onClose}>
                     <IoIosCloseCircleOutline />
                 </button>
-                <h2>모든 스키마 검색</h2>
+                <h2>| 모든 스키마 검색</h2>
                 <button onClick={handleSearch}>검색</button>
                 <div className="search-results">
                     {results ? (

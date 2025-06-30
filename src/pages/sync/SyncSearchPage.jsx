@@ -135,7 +135,7 @@ const SyncSearchPage = () => {
 
     return (
         <div className="sync-search-container">
-            <h2>배포시스템 관리</h2>
+            <h2>| 배포시스템 관리</h2>
             <div className="button-icon-group">
                 <button className="icon-btn" onClick={() => setShowRegisterModal(true)}>
                     <FaPlusSquare /> Sync 등록

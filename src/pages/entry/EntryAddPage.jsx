@@ -120,8 +120,10 @@ const EntryAddPage = ({ open, onClose, baseDn }) => {
             <button className="modal-close-btn" onClick={onClose}>
                 <IoIosCloseCircleOutline />
             </button>
+            <h2>
+                | 엔트리 추가
+            </h2>
             <div className="entry-add-content">
-                {/*<h2>엔트리 추가</h2>*/}
                 <div className="form-group-a">
                     <label>Distinguished Name (DN)</label>
                     <input type="text" value={dn} onChange={(e) => setDn(e.target.value)} />

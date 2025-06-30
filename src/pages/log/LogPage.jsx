@@ -57,7 +57,7 @@ const AccessLogPage = () => {
 
     return (
         <div className="log-page-container">
-            <h2>LDAP 서버 로그 조회</h2>
+            <h2>| LDAP 서버 로그 조회</h2>
             <div className="tab-buttons">
                 {Object.entries(TABS).map(([key, { label }]) => (
                     <button

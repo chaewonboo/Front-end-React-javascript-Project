@@ -24,7 +24,7 @@ const SchemaSearchPage = ({ open, onClose }) => {
                 <IoIosCloseCircleOutline />
             </button>
             <div className="schema-search-content">
-                <h2>스키마 검색</h2>
+                <h2>| 스키마 검색</h2>
                 <div className="form-group-schema-search">
                     <label>Object Class</label>
                     <input

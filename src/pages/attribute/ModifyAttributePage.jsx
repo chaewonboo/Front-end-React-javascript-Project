@@ -85,7 +85,9 @@ const ModifyAttributePage = ({ selectedDN, onClose, isModal = false }) => {
                 <button className="modal-close-btn" onClick={onClose}>
                     <IoIosCloseCircleOutline />
                 </button>
-
+                <h2>
+                    | 어트리뷰트 수정
+                </h2>
                 {modifyList.map((attr, index) => (
                     <div key={index} className="attribute-row">
                         <select

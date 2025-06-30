@@ -25,7 +25,7 @@ const SearchAttributePage = ({ selectedDN, onClose, isModal = false }) => {
                 <button className="modal-close-btn" onClick={onClose}>
                     <IoIosCloseCircleOutline />
                 </button>
-                <h3 className="modal-title">속성 정보</h3>
+                <h2>| 어트리뷰트 정보</h2>
                 {result ? (
                     result.error ? (
                         <div className="result-box">오류: {result.error}</div>

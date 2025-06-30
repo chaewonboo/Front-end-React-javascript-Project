@@ -40,7 +40,7 @@ const EntrySearchPage = ({ open, onClose, baseDn }) => {
                 <button className="modal-close-btn" onClick={onClose}>
                     <IoIosCloseCircleOutline />
                 </button>
-                <h2>엔트리 검색</h2>
+                <h2>| 엔트리 검색</h2>
                 <div className="form-group-s">
                     <label>Base DN</label>
                     <input type="text" value={searchBase} onChange={(e) => setSearchBase(e.target.value)} />

@@ -45,7 +45,7 @@ const SyncConfigUpdatePage = ({ onClose }) => {
                     <IoIosCloseCircleOutline />
                 </button>
 
-                <h2>Sync 수정</h2>
+                <h2>| Sync 수정</h2>
                 <form onSubmit={handleSubmit}>
                     <div className="form-group">
                         <label>DN</label>

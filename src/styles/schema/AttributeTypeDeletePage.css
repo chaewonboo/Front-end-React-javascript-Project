@@ -23,6 +23,8 @@
 .attribute-delete-content h2 {
     margin-top: 0px;
     margin-bottom: 15px;
+    color: rgb(86, 121, 196);
+    text-align: left;
 }
 
 .modal-close-btn {

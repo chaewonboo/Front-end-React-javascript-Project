@@ -28,7 +28,7 @@ const AttributeTypeBatchRegisterPage = ({ onClose }) => {
                 <IoIosCloseCircleOutline />
             </button>
             <div className="attribute-batch-content">
-                <h2>어트리뷰트 타입 멀티 등록</h2>
+                <h2>| 어트리뷰트 타입 멀티 등록</h2>
                 <form onSubmit={handleSubmit}>
                     <textarea
                         rows="15"

@@ -52,7 +52,7 @@ const SyncMapRegisterPage = ({ onClose }) => {
                     <IoIosCloseCircleOutline />
                 </button>
 
-                <h2>Sync 매핑 등록</h2>
+                <h2>| Sync 매핑 등록</h2>
                 <form onSubmit={handleSubmit}>
                     <div className="form-group-map-sync">
                         <label>System Name</label>

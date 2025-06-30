@@ -13,12 +13,14 @@
     overflow-y: auto;
 }
 
-/*
-.entry-add-modal h2{
+
+.entry-add-modal h2 {
     margin-top: 0px;
     margin-bottom: 15px;
+    color: rgb(86, 121, 196);
+    text-align: left;
 }
-*/
+
 
 .entry-add-content {
     display: flex;

@@ -65,7 +65,7 @@ const SyncInfoRegisterPage = ({ onClose }) => {
                     <IoIosCloseCircleOutline />
                 </button>
 
-                <h2>Sync 정보 등록</h2>
+                <h2>| Sync 정보 등록</h2>
                 <form onSubmit={handleSubmit}>
                     <div className="form-group-sync-info">
                         <label>System Name</label>

@@ -31,7 +31,7 @@ const EntryMovePage = ({ open, onClose, baseDn }) => {
                 <button className="modal-close-btn" onClick={onClose}>
                     <IoIosCloseCircleOutline />
                 </button>
-                <h2>엔트리 이동</h2>
+                <h2>| 엔트리 이동</h2>
                 <div className="form-group-original">
                     <label>From DN (Original DN)</label>
                     <input type="text" value={originalDN} onChange={(e) => setOriginalDN(e.target.value)} />

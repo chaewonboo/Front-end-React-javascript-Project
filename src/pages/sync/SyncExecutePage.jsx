@@ -25,7 +25,7 @@ const SyncExecutePage = ({ onClose }) => {
                     <IoIosCloseCircleOutline />
                 </button>
 
-                <h2>Sync 실행</h2>
+                <h2>| Sync 실행</h2>
                 <form onSubmit={handleSubmit}>
                     <div className="form-group-sync-run">
                         <label>System Name</label>
