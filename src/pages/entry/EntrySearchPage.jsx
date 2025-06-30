@@ -35,7 +35,7 @@ const EntrySearchPage = ({ open, onClose, baseDn }) => {
     if (!open) return null;
 
     return (
-        <div className="entry-search-modal" onClick={onClose}>
+        <div className="entry-search-modal">
             <div className="entry-search-content" onClick={(e) => e.stopPropagation()}>
                 <button className="modal-close-btn" onClick={onClose}>
                     <IoIosCloseCircleOutline />

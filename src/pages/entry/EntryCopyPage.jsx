@@ -40,7 +40,7 @@ const EntryCopyPage = ({ open, onClose, baseDn }) => {
     if (!open) return null;
 
     return (
-        <div className="entry-copy-modal" onClick={onClose}>
+        <div className="entry-copy-modal">
 
             <div className="entry-copy-content" onClick={(e) => e.stopPropagation()}>
                 <button className="modal-close-btn" onClick={onClose}>

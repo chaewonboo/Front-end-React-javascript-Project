@@ -26,7 +26,7 @@ const EntryDeletePage = ({ open, onClose, baseDn }) => {
     if (!open) return null;
 
     return (
-        <div className="entry-delete-modal" onClick={onClose}>
+        <div className="entry-delete-modal">
             <div className="entry-delete-content" onClick={(e) => e.stopPropagation()}>
                 <button className="modal-close-btn" onClick={onClose}>
                     <IoIosCloseCircleOutline size={24} />

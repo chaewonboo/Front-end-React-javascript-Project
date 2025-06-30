@@ -82,7 +82,7 @@ input[type="checkbox"] {
     transform: scale(1.3);
 }
 
-.submit-btn {
+.submit-btn-sync-reg {
     margin-top: 15px;
     padding: 10px;
     width: 100%;
@@ -94,7 +94,7 @@ input[type="checkbox"] {
     cursor: pointer;
 }
 
-.submit-btn:hover {
+.submit-btn-sync-reg:hover {
     background-color: #0056b3;
 }
 

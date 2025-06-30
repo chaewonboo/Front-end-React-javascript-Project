@@ -141,7 +141,7 @@ const SyncInfoRegisterPage = ({ onClose }) => {
                         </div>
                     )}
 
-                    <button type="submit" className="submit-btn">등록</button>
+                    <button type="submit" className="submit-btn-sync-reg">등록</button>
                 </form>
 
                 {responseMessage && <p className="response-message">{responseMessage}</p>}

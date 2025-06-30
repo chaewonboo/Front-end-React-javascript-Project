@@ -23,22 +23,24 @@ const AttributeTypeBatchRegisterPage = ({ onClose }) => {
     };
 
     return (
-        <div className="attribute-batch-modal">
-            <button className="modal-close-btn" onClick={onClose}>
-                <IoIosCloseCircleOutline />
-            </button>
-            <div className="attribute-batch-content">
-                <h2>| 어트리뷰트 타입 멀티 등록</h2>
-                <form onSubmit={handleSubmit}>
-                    <textarea
-                        rows="15"
-                        placeholder='예: [{"oid": "1.2.3", "attributeName": "testAttr", "syntax": "directory string", "description": "설명"}]'
-                        value={batchInput}
-                        onChange={handleChange}
-                    />
-                    <button type="submit">Attributes Multi 등록</button>
-                </form>
-                {responseMessage && <p className="response-message">{responseMessage}</p>}
+        <div className="modal-overlay">
+            <div className="attribute-batch-modal">
+                <button className="modal-close-btn" onClick={onClose}>
+                    <IoIosCloseCircleOutline />
+                </button>
+                <div className="attribute-batch-content">
+                    <h2>| 어트리뷰트 타입 멀티 등록</h2>
+                    <form onSubmit={handleSubmit}>
+                        <textarea
+                            rows="15"
+                            placeholder='예: [{"oid": "1.2.3", "attributeName": "testAttr", "syntax": "directory string", "description": "설명"}]'
+                            value={batchInput}
+                            onChange={handleChange}
+                        />
+                        <button type="submit">Attributes Multi 등록</button>
+                    </form>
+                    {responseMessage && <p className="response-message">{responseMessage}</p>}
+                </div>
             </div>
         </div>
     );

@@ -69,7 +69,7 @@ const SyncConfigUpdatePage = ({ onClose }) => {
                         </div>
                     ))}
                     <button type="button" onClick={addAttribute}>속성 추가</button>
-                    <button type="submit" className="submit-btn">수정 & Re-Schedule</button>
+                    <button type="submit" className="submit-btn-sync">수정 & Re-Schedule</button>
                 </form>
                 {responseMessage && <p className="response-message">{responseMessage}</p>}
             </div>

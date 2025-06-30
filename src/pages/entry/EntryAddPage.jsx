@@ -116,111 +116,113 @@ const EntryAddPage = ({ open, onClose, baseDn }) => {
     if (!open) return null;
 
     return (
-        <div className="entry-add-modal">
-            <button className="modal-close-btn" onClick={onClose}>
-                <IoIosCloseCircleOutline />
-            </button>
-            <h2>
-                | 엔트리 추가
-            </h2>
-            <div className="entry-add-content">
-                <div className="form-group-a">
-                    <label>Distinguished Name (DN)</label>
-                    <input type="text" value={dn} onChange={(e) => setDn(e.target.value)} />
-                </div>
+        <div className="modal-overlay">
+            <div className="entry-add-modal">
+                <button className="modal-close-btn" onClick={onClose}>
+                    <IoIosCloseCircleOutline />
+                </button>
+                <h2>
+                    | 엔트리 추가
+                </h2>
+                <div className="entry-add-content">
+                    <div className="form-group-a">
+                        <label>Distinguished Name (DN)</label>
+                        <input type="text" value={dn} onChange={(e) => setDn(e.target.value)} />
+                    </div>
 
-                <div className="form-group-a">
-                    <label>ObjectClass</label>
-                    <input
-                        type="text"
-                        placeholder="ObjectClass 검색"
-                        value={searchInput}
-                        onChange={(e) => setSearchInput(e.target.value)}
-                    />
-                    <div className="search-result">
-                        {filteredSchema
-                            .filter(schema => schema !== "top")
-                            .map((schema) => (
-                                <div key={schema} onClick={() => handleSelectObjectClass(schema)} className="schema-item">
-                                    {schema}
-                                </div>
+                    <div className="form-group-a">
+                        <label>ObjectClass</label>
+                        <input
+                            type="text"
+                            placeholder="ObjectClass 검색"
+                            value={searchInput}
+                            onChange={(e) => setSearchInput(e.target.value)}
+                        />
+                        <div className="search-result">
+                            {filteredSchema
+                                .filter(schema => schema !== "top")
+                                .map((schema) => (
+                                    <div key={schema} onClick={() => handleSelectObjectClass(schema)} className="schema-item">
+                                        {schema}
+                                    </div>
+                                ))}
+                        </div>
+                    </div>
+
+                    <div className="selected-classes">
+                        <h4>선택한 objectClass</h4>
+                        <div className="selected-class-list">
+                            {selectedObjectClasses.map((cls) => (
+                                <span key={cls} className="selected-class-pill">
+                                    {cls}
+                                    <button onClick={() => handleRemoveObjectClass(cls)}>×</button>
+                                </span>
                             ))}
+                        </div>
                     </div>
-                </div>
 
-                <div className="selected-classes">
-                    <h4>선택한 objectClass</h4>
-                    <div className="selected-class-list">
-                        {selectedObjectClasses.map((cls) => (
-                            <span key={cls} className="selected-class-pill">
-                                {cls}
-                                <button onClick={() => handleRemoveObjectClass(cls)}>×</button>
-                            </span>
-                        ))}
-                    </div>
-                </div>
-
-                <div className="attribute-section">
-                    <h4>필수 어트리뷰트 (Must)</h4>
-                    <div className="must-attribute-box">
-                        <table className="attribute-table">
-                            <thead>
-                                <tr>
-                                    <th>Name</th>
-                                    <th>Value</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {mustAttributes.map((attr) => (
-                                    <tr key={attr}>
-                                        <td>{attr}</td>
-                                        <td>
-                                            <input
-                                                type="text"
-                                                value={attributeValues[attr] || ""}
-                                                onChange={(e) => handleInputChange(attr, e.target.value)}
-                                            />
-                                        </td>
+                    <div className="attribute-section">
+                        <h4>필수 어트리뷰트 (Must)</h4>
+                        <div className="must-attribute-box">
+                            <table className="attribute-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Value</th>
                                     </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
+                                </thead>
+                                <tbody>
+                                    {mustAttributes.map((attr) => (
+                                        <tr key={attr}>
+                                            <td>{attr}</td>
+                                            <td>
+                                                <input
+                                                    type="text"
+                                                    value={attributeValues[attr] || ""}
+                                                    onChange={(e) => handleInputChange(attr, e.target.value)}
+                                                />
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
 
 
-                    <h4>선택 어트리뷰트 (May)</h4>
-                    <div className="may-attribute-box">
-                        <table className="attribute-table">
-                            <thead>
-                                <tr>
-                                    <th>Name</th>
-                                    <th>Value</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {mayAttributes.map((attr) => (
-                                    <tr key={attr}>
-                                        <td>{attr}</td>
-                                        <td>
-                                            <input
-                                                type="text"
-                                                value={attributeValues[attr] || ""}
-                                                onChange={(e) => handleInputChange(attr, e.target.value)}
-                                            />
-                                        </td>
+                        <h4>선택 어트리뷰트 (May)</h4>
+                        <div className="may-attribute-box">
+                            <table className="attribute-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Value</th>
                                     </tr>
-                                ))}
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody>
+                                    {mayAttributes.map((attr) => (
+                                        <tr key={attr}>
+                                            <td>{attr}</td>
+                                            <td>
+                                                <input
+                                                    type="text"
+                                                    value={attributeValues[attr] || ""}
+                                                    onChange={(e) => handleInputChange(attr, e.target.value)}
+                                                />
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
-                </div>
 
-                <div className="button-row">
-                    <button className="cancel-btn" onClick={onClose}>닫기</button>
-                    <button className="submit-btn" onClick={handleAddEntry}>엔트리 추가</button>
-                </div>
+                    <div className="button-row">
+                        <button className="cancel-btn" onClick={onClose}>닫기</button>
+                        <button className="submit-btn" onClick={handleAddEntry}>엔트리 추가</button>
+                    </div>
 
-                {message && <p className="result-message">{message}</p>}
+                    {message && <p className="result-message">{message}</p>}
+                </div>
             </div>
         </div>
     );

@@ -38,7 +38,7 @@
     cursor: pointer;
 }
 
-.submit-btn {
+.submit-btn-sync {
     background-color: #007bff;
     color: white;
     padding: 10px;
@@ -48,6 +48,6 @@
     cursor: pointer;
 }
 
-.submit-btn:hover {
+.submit-btn-sync:hover {
     background-color: #0056b3;
 }

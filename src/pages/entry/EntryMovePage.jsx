@@ -26,7 +26,7 @@ const EntryMovePage = ({ open, onClose, baseDn }) => {
     if (!open) return null;
 
     return (
-        <div className="entry-move-modal" onClick={onClose}>
+        <div className="entry-move-modal">
             <div className="entry-move-content" onClick={(e) => e.stopPropagation()}>
                 <button className="modal-close-btn" onClick={onClose}>
                     <IoIosCloseCircleOutline />

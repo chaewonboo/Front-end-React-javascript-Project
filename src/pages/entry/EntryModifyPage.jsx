@@ -34,7 +34,7 @@ const EntryModifyPage = ({ open, onClose, baseDn }) => {
     if (!open) return null;
 
     return (
-        <div className="entry-modify-modal" onClick={onClose}>
+        <div className="entry-modify-modal">
             <div className="entry-modify-content" onClick={(e) => e.stopPropagation()}>
                 <button className="modal-close-btn" onClick={onClose}>
                     <IoIosCloseCircleOutline />
