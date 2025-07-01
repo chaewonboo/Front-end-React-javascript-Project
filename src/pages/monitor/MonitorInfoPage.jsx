@@ -25,7 +25,7 @@ const convertFlatListToTree = (entries) => {
 
 // TreeNode 재귀 Rendering Component
 const TreeNode = ({ node, nodeKey, depth = 0, onNodeClick, searchText, selectedDN }) => {
-    const [expanded, setExpanded] = useState(false);
+    const [expanded, setExpanded] = useState(depth === 0);
     const hasChildren = Object.keys(node._children).length > 0;
 
     const toggleExpand = () => setExpanded(!expanded);
@@ -103,6 +103,12 @@ const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, setShowModifyMod
                     : entries;
                 const tree = convertFlatListToTree(filteredEntries);
                 setTreeData(tree);
+
+                if (entries.length > 0) {
+                    const rootDn = entries[0].dn;
+                    setSelectedDN(rootDn);
+                    handleNodeClick(rootDn);
+                }
             } catch (error) {
                 console.error("LDAP 트리 로딩 실패:", error);
             } finally {
