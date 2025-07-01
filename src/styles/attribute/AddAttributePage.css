@@ -92,14 +92,6 @@
     min-width: 0;
 }
 
-.attribute-table th,
-.attribute-table td {
-    border: 1px solid #aaa;
-    padding: 6px;
-    text-align: center;
-
-}
-
 
 .modal-footer {
     display: flex;
@@ -127,4 +119,73 @@
     background-color: #a2bff5;
     color: black;
     border: 1px solid #666;
+}
+
+.attribute-table th,
+.attribute-table td {
+    border: 1px solid #aaa;
+    padding: 6px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+
+
+.action-btn {
+    margin: 0 2px;
+    padding: 2px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-btn.plus svg {
+    color: #28a745;
+    font-size: 20px;
+}
+
+.action-btn.minus svg {
+    color: #dc3545;
+    font-size: 20px;
+}
+
+.action-btn:hover svg {
+    opacity: 0.8;
+}
+
+.icon-cell {
+    width: 40px;
+}
+
+.select-refresh-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+}
+
+.refresh-btn {
+    width: 40px;
+    margin-top: 0px;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.refresh-btn svg {
+    font-size: 24px;
+    color: rgb(2, 212, 2);
+    transition: transform 0.2s ease;
+}
+
+.refresh-btn:hover svg {
+    transform: rotate(90deg);
+    opacity: 0.8;
 }

@@ -2,11 +2,13 @@ import React, { useEffect, useState } from "react";
 import "../../styles/attribute/AddAttributePage.css";
 import { IoIosCloseCircleOutline } from "react-icons/io";
 import { searchAttribute, addAttribute } from "../../api/attributeApi";
+import { FaPlusSquare, FaMinusSquare } from "react-icons/fa";
+import { IoMdRefreshCircle } from "react-icons/io";
 
 const AddAttributePage = ({ selectedDN, onClose, isModal = false }) => {
     const [availableAttributes, setAvailableAttributes] = useState([]);
-    const [selectedAttributes, setSelectedAttributes] = useState([]);
     const [selectedAttribute, setSelectedAttribute] = useState("");
+    const [attributes, setAttributes] = useState([]);
 
     useEffect(() => {
         const fetchAttributes = async () => {
@@ -26,30 +28,45 @@ const AddAttributePage = ({ selectedDN, onClose, isModal = false }) => {
     }, [selectedDN]);
 
     const handleSelect = (e) => {
-        const selected = e.target.value;
-        if (!selected || selectedAttributes.some(attr => attr.name === selected)) return;
-        setSelectedAttributes(prev => [...prev, { name: selected, value: "" }]);
+        const attrName = e.target.value;
+        if (!attrName) return;
+        setAttributes((prev) => [...prev, { name: attrName, value: "" }]);
+        setSelectedAttribute(""); // 초기화
     };
 
-    const handleValueChange = (index, val) => {
-        const updated = [...selectedAttributes];
-        updated[index].value = val;
-        setSelectedAttributes(updated);
+    const handleChange = (index, value) => {
+        const updated = [...attributes];
+        updated[index].value = value;
+        setAttributes(updated);
     };
 
-    const handleAddAttributes = async () => {
-        if (!selectedDN || selectedAttributes.length === 0) {
+    const handleAddRow = (index) => {
+        const newAttr = { ...attributes[index] };
+        setAttributes((prev) => {
+            const newList = [...prev];
+            newList.splice(index + 1, 0, newAttr);
+            return newList;
+        });
+    };
+
+    const handleRemoveRow = (index) => {
+        setAttributes((prev) => prev.filter((_, i) => i !== index));
+    };
+
+    const handleSubmit = async () => {
+        if (!selectedDN || attributes.length === 0) {
             alert("추가할 속성이 없습니다.");
             return;
         }
-        const attributes = selectedAttributes
+
+        const mapped = attributes
             .filter(attr => attr.name && attr.value)
             .map(attr => ({ [attr.name]: attr.value }));
 
         try {
-            await addAttribute({ dn: selectedDN, attributes });
+            await addAttribute({ dn: selectedDN, attributes: mapped });
             alert("속성 추가 성공!");
-            onClose(); // 닫기
+            onClose();
         } catch (error) {
             alert("속성 추가 실패: " + error.message);
         }
@@ -61,9 +78,8 @@ const AddAttributePage = ({ selectedDN, onClose, isModal = false }) => {
                 <button className="modal-close-btn" onClick={onClose}>
                     <IoIosCloseCircleOutline />
                 </button>
-                <h2>
-                    | 어트리뷰트 추가
-                </h2>
+                <h2>| 어트리뷰트 추가</h2>
+
                 <div className="modal-body">
                     <label htmlFor="attribute-select">속성 선택</label>
                     <div className="dropdown-wrapper">
@@ -79,35 +95,49 @@ const AddAttributePage = ({ selectedDN, onClose, isModal = false }) => {
                             ))}
                         </select>
                     </div>
+                    <button className="refresh-btn" onClick={() => setAttributes([])}>
+                        <IoMdRefreshCircle />
+                    </button>
                 </div>
+
                 <div className="modal-table">
                     <table className="attribute-table">
                         <thead>
                             <tr>
                                 <th>속성</th>
                                 <th>값</th>
+                                <th>편집</th>
                             </tr>
                         </thead>
                         <tbody>
-                            {selectedAttributes.map((attr, index) => (
-                                <tr key={attr.name}>
+                            {attributes.map((attr, index) => (
+                                <tr key={index}>
                                     <td>{attr.name}</td>
                                     <td>
                                         <input
                                             type="text"
                                             value={attr.value}
-                                            onChange={(e) => handleValueChange(index, e.target.value)}
+                                            onChange={(e) => handleChange(index, e.target.value)}
                                             className="attribute-input"
                                         />
+                                    </td>
+                                    <td className="icon-cell">
+                                        <button type="button" className="action-btn plus" onClick={() => handleAddRow(index)}>
+                                            <FaPlusSquare />
+                                        </button>
+                                        <button type="button" className="action-btn minus" onClick={() => handleRemoveRow(index)}>
+                                            <FaMinusSquare />
+                                        </button>
                                     </td>
                                 </tr>
                             ))}
                         </tbody>
                     </table>
                 </div>
+
                 <div className="modal-footer">
                     <button className="modal-btn cancel" onClick={onClose}>취소</button>
-                    <button className="modal-btn confirm" onClick={handleAddAttributes}>추가</button>
+                    <button className="modal-btn confirm" onClick={handleSubmit}>추가</button>
                 </div>
             </div>
         </div>
