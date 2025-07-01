@@ -213,12 +213,23 @@ const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, setShowModifyMod
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {Object.entries(entryAttributes).map(([key, value]) => (
-                                            <tr key={key}>
-                                                <td>{key}</td>
-                                                <td>{Array.isArray(value) ? value.join(", ") : value}</td>
-                                            </tr>
-                                        ))}
+                                        {Object.entries(entryAttributes).flatMap(([key, value]) => {
+                                            if (Array.isArray(value)) {
+                                                return value.map((v, idx) => (
+                                                    <tr key={`${key}-${idx}`}>
+                                                        <td>{key}</td>
+                                                        <td>{v}</td>
+                                                    </tr>
+                                                ));
+                                            } else {
+                                                return (
+                                                    <tr key={key}>
+                                                        <td>{key}</td>
+                                                        <td>{value}</td>
+                                                    </tr>
+                                                );
+                                            }
+                                        })}
                                     </tbody>
                                 </table>
                             ) : (
