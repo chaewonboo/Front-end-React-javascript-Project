@@ -9,6 +9,8 @@ const DeleteAttributePage = ({ selectedDN, onClose, isModal = false }) => {
     const [result, setResult] = useState(null);
     const [availableAttributes, setAvailableAttributes] = useState([]);
     const [selectedAttributes, setSelectedAttributes] = useState([]);
+    const [entryAttributes, setEntryAttributes] = useState({});
+
 
     useEffect(() => {
         const fetchAttributes = async () => {
@@ -27,6 +29,7 @@ const DeleteAttributePage = ({ selectedDN, onClose, isModal = false }) => {
 
                 const keys = attrObj ? Object.keys(attrObj) : [];
                 setAvailableAttributes(keys);
+                setEntryAttributes(attrObj || {});
             } catch (error) {
                 console.error("속성 조회 실패:", error.message);
                 setAvailableAttributes([]);
@@ -88,7 +91,10 @@ const DeleteAttributePage = ({ selectedDN, onClose, isModal = false }) => {
                                     selectedAttributes.some(attr => attr.name === selected)
                                 ) return;
 
-                                setSelectedAttributes(prev => [...prev, { name: selected, value: "" }]);
+                                const value = entryAttributes[selected];
+                                const defaultValue = Array.isArray(value) ? value.join(", ") : value || "";
+
+                                setSelectedAttributes(prev => [...prev, { name: selected, value: defaultValue }]);
                             }}
                         >
                             <option value="">선택하세요</option>
