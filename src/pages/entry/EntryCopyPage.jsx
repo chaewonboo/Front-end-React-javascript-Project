@@ -8,10 +8,12 @@ const EntryCopyPage = ({ open, onClose, baseDn }) => {
     const [newDN, setNewDN] = useState("");
     const [includeChildren, setIncludeChildren] = useState(false);
     const [message, setMessage] = useState("");
+    const [deleteOldRDN, setDeleteOldRDN] = useState(false);
 
     useEffect(() => {
         if (open && baseDn) {
             setOriginalDN(baseDn);
+            setNewDN(baseDn);
         }
     }, [open, baseDn]);
 
@@ -29,7 +31,7 @@ const EntryCopyPage = ({ open, onClose, baseDn }) => {
 
     const handleCopy = async () => {
         try {
-            const requestData = { originalDN, newDN, includeChildren };
+            const requestData = { originalDN, newDN, includeChildren, deleteOldRDN };
             const response = await copyEntry(requestData);
             setMessage(`복사 완료: ${response}`);
         } catch (error) {
@@ -52,7 +54,7 @@ const EntryCopyPage = ({ open, onClose, baseDn }) => {
                     <input
                         type="text"
                         value={originalDN}
-                        onChange={(e) => setOriginalDN(e.target.value)}
+                        readOnly
                     />
                 </div>
                 <div className="form-group">
@@ -70,6 +72,14 @@ const EntryCopyPage = ({ open, onClose, baseDn }) => {
                         onChange={(e) => setIncludeChildren(e.target.checked)}
                     />
                     <label>하위 엔트리 포함 (Include Children)</label>
+                </div>
+                <div className="form-group checkbox-group">
+                    <input
+                        type="checkbox"
+                        checked={deleteOldRDN}
+                        onChange={(e) => setDeleteOldRDN(e.target.checked)}
+                    />
+                    <label>기존 RDN 삭제 (Delete Old RDN)</label>
                 </div>
                 <div className="button-row">
                     <button className="cancel-btn" onClick={onClose}>닫기</button>

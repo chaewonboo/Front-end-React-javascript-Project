@@ -44,6 +44,12 @@ input[type="text"] {
     box-sizing: border-box;
 }
 
+input[readonly] {
+    background-color: #e9ecef;
+    cursor: not-allowed;
+    color: #495057;
+}
+
 .checkbox-group {
     display: flex;
     align-items: center;
