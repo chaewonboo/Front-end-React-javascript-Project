@@ -7,6 +7,7 @@ const EntrySearchPage = ({ open, onClose, baseDn }) => {
     const [searchBase, setSearchBase] = useState("o=dsmentoring");
     const [searchFilter, setSearchFilter] = useState("(objectClass=*)");
     const [attributesInput, setAttributesInput] = useState("cn, sn");
+    const [searchScope, setSearchScope] = useState("sub");
     const [results, setResults] = useState([]);
 
     useEffect(() => {
@@ -18,7 +19,7 @@ const EntrySearchPage = ({ open, onClose, baseDn }) => {
     const handleSearch = async () => {
         try {
             const attributesArray = attributesInput.split(",").map(attr => attr.trim());
-            const requestData = { searchBase, searchFilter, attributesInput: attributesArray };
+            const requestData = { searchBase, searchFilter, attributesInput: attributesArray, searchScope };
             const response = await searchEntry(requestData);
             setResults(response);
         } catch (error) {
@@ -52,6 +53,23 @@ const EntrySearchPage = ({ open, onClose, baseDn }) => {
                 <div className="form-group-s">
                     <label>Attributes</label>
                     <input type="text" value={attributesInput} onChange={(e) => setAttributesInput(e.target.value)} />
+                </div>
+                <div className="form-group-s search-scope-group">
+                    <label>검색범위</label>
+                    <div className="radio-options">
+                        <div className="radio-item">
+                            <input type="radio" name="scope" value="BASE" checked={searchScope === "BASE"} onChange={() => setSearchScope("BASE")} />
+                            <label>Base Level</label>
+                        </div>
+                        <div className="radio-item">
+                            <input type="radio" name="scope" value="ONE" checked={searchScope === "ONE"} onChange={() => setSearchScope("ONE")} />
+                            <label>One Level</label>
+                        </div>
+                        <div className="radio-item">
+                            <input type="radio" name="scope" value="SUB" checked={searchScope === "SUB"} onChange={() => setSearchScope("SUB")} />
+                            <label>Sub Level</label>
+                        </div>
+                    </div>
                 </div>
                 <button onClick={handleSearch}>검색</button>
 

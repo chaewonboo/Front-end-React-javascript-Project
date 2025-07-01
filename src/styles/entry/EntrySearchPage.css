@@ -111,3 +111,27 @@ button:hover {
 .search-results tr:hover {
     background-color: #f9f9f9;
 }
+
+.search-scope-group {
+    align-items: flex-start;
+    /* 라벨과 라디오버튼 수직 정렬 */
+}
+
+.radio-options {
+    display: flex;
+    flex-direction: row;
+    gap: 180px;
+    font-size: 14px;
+}
+
+.radio-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.radio-item label {
+    white-space: nowrap;
+    width: auto;
+    display: inline-block;
+}
