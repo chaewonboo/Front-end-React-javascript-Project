@@ -115,3 +115,9 @@ input[type="text"] {
     color: green;
     text-align: center;
 }
+
+input[readonly] {
+    background-color: #e9ecef;
+    cursor: not-allowed;
+    color: #495057;
+}

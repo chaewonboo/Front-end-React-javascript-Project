@@ -40,7 +40,7 @@ const MegaMenu = ({
                 { name: "어트리뷰트 추가", page: "addAttribute" },
                 { name: "어트리뷰트 수정", page: "modifyAttribute" },
                 { name: "어트리뷰트 삭제", page: "deleteAttribute" },
-                { name: "어트리뷰트 검색", page: "searchAttribute" }]
+                { name: "어트리뷰트 정보", page: "searchAttribute" }]
         },
         {
             id: "entry", title: "엔트리", subItems: [

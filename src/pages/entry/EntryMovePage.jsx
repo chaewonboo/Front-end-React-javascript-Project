@@ -10,7 +10,10 @@ const EntryMovePage = ({ open, onClose, baseDn }) => {
     const [message, setMessage] = useState("");
 
     useEffect(() => {
-        if (open && baseDn) setOriginalDN(baseDn);
+        if (open && baseDn) {
+            setOriginalDN(baseDn);
+            setMoveDN(baseDn);
+        }
     }, [open, baseDn]);
 
     const handleMove = async () => {
@@ -34,7 +37,7 @@ const EntryMovePage = ({ open, onClose, baseDn }) => {
                 <h2>| 엔트리 이동</h2>
                 <div className="form-group-original">
                     <label>From DN (Original DN)</label>
-                    <input type="text" value={originalDN} onChange={(e) => setOriginalDN(e.target.value)} />
+                    <input type="text" value={originalDN} readOnly />
                 </div>
                 <div className="form-group-new">
                     <label>To DN (Move DN)</label>
