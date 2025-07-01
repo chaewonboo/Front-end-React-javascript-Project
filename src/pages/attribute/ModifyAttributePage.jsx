@@ -88,6 +88,7 @@ const ModifyAttributePage = ({ selectedDN, onClose, isModal = false }) => {
                 <h2>
                     | 어트리뷰트 수정
                 </h2>
+                {selectedDN && <p className="selected-dn-label">선택된 DN: {selectedDN}</p>}
                 {modifyList.map((attr, index) => (
                     <div key={index} className="attribute-row">
                         <select
@@ -111,7 +112,7 @@ const ModifyAttributePage = ({ selectedDN, onClose, isModal = false }) => {
                             type="text"
                             value={attr.newValue}
                             onChange={(e) => handleValueChange(index, e.target.value)}
-                            className="attribute-input"
+                            className="attribute-input modify"
                             placeholder="수정값 입력"
                         />
                     </div>
