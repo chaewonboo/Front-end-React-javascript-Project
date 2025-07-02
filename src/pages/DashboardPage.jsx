@@ -1,7 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "../styles/DashboardPage.css";
-import { FaCog, FaUser } from "react-icons/fa";
-import { IoIosCloseCircleOutline } from "react-icons/io";
 import MegaMenu from "../components/MegaMenu"; // MegaMenu 추가
 
 import EntrySearchPage from "./entry/EntrySearchPage";
@@ -41,8 +39,9 @@ import ImportLdifPage from "./etc/ImportLdifPage";
 import logoImage from "../assets/images/RGB_ Chakan LDAP Suite-02.svg";
 import dsmentoringLogo from "../assets/images/dsmentoring.svg";
 
+import { parseJwt } from "../utils/tokenUtils";
+
 const DashboardPage = () => {
-    const [showProfileMenu, setShowProfileMenu] = useState(false);
     // const [currentPage, setCurrentPage] = useState(null);
     const [currentPage, setCurrentPage] = useState("monitorInfo");
     // Attribute Menu 연결
@@ -79,6 +78,37 @@ const DashboardPage = () => {
     const [showSyncExecuteModal, setShowSyncExecuteModal] = useState(false);
 
     const [selectedDN, setSelectedDN] = useState(null);
+
+    // token 유효시간 등록
+    const [remainingTime, setRemainingTime] = useState(null);
+
+    useEffect(() => {
+        const token = localStorage.getItem("token");
+        if (token) {
+            const decoded = parseJwt(token);
+            if (decoded && decoded.exp) {
+                const now = Math.floor(Date.now() / 1000);
+                const timeLeft = decoded.exp - now;
+                setRemainingTime(timeLeft > 0 ? timeLeft : 0);
+
+                const interval = setInterval(() => {
+                    setRemainingTime(prev => {
+                        if (prev <= 1) {
+                            clearInterval(interval);
+                            // 만료 시 처리 예: 로그아웃 또는 알림
+                            alert("세션이 만료되었습니다. 다시 로그인해주세요.");
+                            localStorage.removeItem("token");
+                            window.location.href = "/";
+                            return 0;
+                        }
+                        return prev - 1;
+                    });
+                }, 1000);
+
+                return () => clearInterval(interval);
+            }
+        }
+    }, []);
 
     return (
         <div className="dashboard-container">
@@ -117,22 +147,21 @@ const DashboardPage = () => {
                 </div>
 
                 {/* 우측 상단 프로필 */}
-                <div
-                    className="gnb-right profile-wrapper"
-                    onMouseEnter={() => setShowProfileMenu(true)}
-                    onMouseLeave={() => setShowProfileMenu(false)}
-                >
-                    <FaCog className="icon" />
-                    <FaUser className="icon profile-icon" />
-                    {showProfileMenu && (
-                        <div className="profile-menu">
-                            <button>마이 페이지</button>
-                            <button onClick={() => {
-                                localStorage.removeItem("token"); // JWT 삭제
-                                window.location.href = "/"; // 로그인 페이지로 이동
-                            }}>로그 아웃</button>
-                        </div>
-                    )}
+                <div className="gnb-right">
+                    <div className="token-remaining-time">
+                        {remainingTime !== null && (
+                            <span className="token-time">세션 만료: {Math.floor(remainingTime / 60)}:{String(remainingTime % 60).padStart(2, "0")}</span>
+                        )}
+                    </div>
+                    <button
+                        className="logout-button"
+                        onClick={() => {
+                            localStorage.removeItem("token");
+                            window.location.href = "/";
+                        }}
+                    >
+                        로그아웃
+                    </button>
                 </div>
             </div>
 
@@ -216,7 +245,11 @@ const DashboardPage = () => {
                 />
             )}
             {showCopyEntryModal && (
-                <EntryCopyPage open={showCopyEntryModal} onClose={() => setShowCopyEntryModal(false)} />
+                <EntryCopyPage
+                    open={showCopyEntryModal}
+                    onClose={() => setShowCopyEntryModal(false)}
+                    baseDn={selectedDN}
+                />
             )}
             {showDeleteEntryModal && (
                 <EntryDeletePage open={showDeleteEntryModal} onClose={() => setShowDeleteEntryModal(false)} />
