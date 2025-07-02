@@ -11,10 +11,14 @@ const EntrySearchPage = ({ open, onClose, baseDn }) => {
     const [results, setResults] = useState([]);
 
     useEffect(() => {
-        if (open && baseDn) {
+        if (open) {
             setSearchBase(baseDn);
+            setSearchFilter("(objectClass=*)");
+            setAttributesInput("");
+            setSearchScope("BASE");
+            setResults([]);
         }
-    }, [open, baseDn]);
+    }, [open]);
 
     const handleSearch = async () => {
         try {
