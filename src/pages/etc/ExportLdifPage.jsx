@@ -31,7 +31,7 @@ const ExportLdifPage = ({ open, onClose }) => {
                 <button className="modal-close-btn" onClick={onClose}>
                     <IoIosCloseCircleOutline />
                 </button>
-                <h2>LDAP 내보내기 (Export LDIF)</h2>
+                <h2>| LDAP 내보내기 (Export LDIF)</h2>
 
                 <div className="form-group-export">
                     <label>Base DN:</label>

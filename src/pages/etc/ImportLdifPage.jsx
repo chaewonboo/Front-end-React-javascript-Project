@@ -30,7 +30,7 @@ const ImportLdifPage = ({ open, onClose }) => {
                 <button className="modal-close-btn" onClick={onClose}>
                     <IoIosCloseCircleOutline />
                 </button>
-                <h2>LDAP 가져오기 (Import LDIF)</h2>
+                <h2>| LDAP 가져오기 (Import LDIF)</h2>
 
                 <label>파일 경로:</label>
                 <input
