@@ -57,3 +57,21 @@ export const importLdif = async (importData) => {
         throw new Error(error.response?.data || "LDAP 가져오기 실패");
     }
 };
+
+export const importLdifUpload = async (file) => {
+    const formData = new FormData();
+    formData.append("file", file);
+
+    try {
+        const response = await axios.post(`${BASE_URL}/ldap/etc/import_ldif_upload`, formData, {
+            headers: {
+                "Content-Type": "multipart/form-data",
+                "Authorization": `Bearer ${localStorage.getItem("token")}`,
+            },
+        });
+        return response.data;
+    } catch (error) {
+        console.error("브라우저 가져오기 실패:", error);
+        throw new Error(error.response?.data || "브라우저 가져오기 실패");
+    }
+};

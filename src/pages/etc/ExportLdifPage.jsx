@@ -132,7 +132,7 @@ const ExportLdifPage = ({ open, onClose }) => {
 
                 <div className="button-group">
                     <button onClick={handleBrowserExport} disabled={loading}>
-                        {loading ? "다운로드 중..." : "브라우저 Export 실행"}
+                        {loading ? "다운로드 중..." : "Browser Export 실행"}
                     </button>
                     <button onClick={handleExport} disabled={loading}>
                         {loading ? "내보내는 중..." : "Server Export 실행"}

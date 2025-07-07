@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 import "../../styles/etc/ImportLdifPage.css";
-import { importLdif } from "../../api/etcApi";
+import { importLdif, importLdifUpload } from "../../api/etcApi";
 import { IoIosCloseCircleOutline } from "react-icons/io";
 
 const ImportLdifPage = ({ open, onClose }) => {
     const [inputFilePath, setInputFilePath] = useState("/opt/wbchae/import_ldap.ldif");
+    const [browserFile, setBrowserFile] = useState(null);
     const [loading, setLoading] = useState(false);
     const [message, setMessage] = useState("");
 
@@ -14,9 +15,28 @@ const ImportLdifPage = ({ open, onClose }) => {
 
         try {
             const response = await importLdif({ inputFilePath });
-            setMessage(`✅ 가져오기 완료: ${response}`);
+            setMessage(`가져오기 완료: ${response}`);
         } catch (error) {
-            setMessage(`❌ 오류 발생: ${error.message}`);
+            setMessage(`오류 발생: ${error.message}`);
+        }
+
+        setLoading(false);
+    };
+
+    const handleBrowserImport = async () => {
+        if (!browserFile) {
+            setMessage("파일을 선택해주세요.");
+            return;
+        }
+
+        setLoading(true);
+        setMessage("");
+
+        try {
+            const response = await importLdifUpload(browserFile);
+            setMessage(`브라우저 가져오기 완료: ${response}`);
+        } catch (error) {
+            setMessage(`오류 발생: ${error.message}`);
         }
 
         setLoading(false);
@@ -32,7 +52,7 @@ const ImportLdifPage = ({ open, onClose }) => {
                 </button>
                 <h2>| LDAP 가져오기 (Import LDIF)</h2>
 
-                <label>파일 경로:</label>
+                <label>Server 파일 경로:</label>
                 <input
                     type="text"
                     value={inputFilePath}
@@ -40,7 +60,20 @@ const ImportLdifPage = ({ open, onClose }) => {
                 />
 
                 <button onClick={handleImport} disabled={loading}>
-                    {loading ? "가져오는 중..." : "Import 실행"}
+                    {loading ? "가져오는 중..." : "Server Import 실행"}
+                </button>
+
+                <hr style={{ margin: "20px 0" }} />
+
+                <label>Browser 파일 선택:</label>
+                <input
+                    type="file"
+                    accept=".ldif"
+                    onChange={(e) => setBrowserFile(e.target.files[0])}
+                />
+
+                <button onClick={handleBrowserImport} disabled={loading}>
+                    {loading ? "가져오는 중..." : "Browser Import 실행"}
                 </button>
 
                 {message && <p className="import-message">{message}</p>}

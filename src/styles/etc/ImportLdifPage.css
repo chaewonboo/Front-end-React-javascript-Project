@@ -47,6 +47,7 @@ label {
     display: block;
     font-weight: bold;
     margin-top: 10px;
+    text-align: left;
 }
 
 input {
@@ -76,4 +77,8 @@ button:disabled {
 .import-message {
     margin-top: 15px;
     font-weight: bold;
+}
+
+input[type="file"] {
+    margin-top: 10px;
 }
