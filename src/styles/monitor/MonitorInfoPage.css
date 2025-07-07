@@ -4,13 +4,18 @@
 }
 
 .tree-panel {
-    width: fit-content;
-    /*tree-panel이 tree-search와 ldap-tree 컨텐츠 기준으로 크기 조절*/
+    display: flex;
+    flex-direction: column;
+    height: 600px;
+    /* 높이 이걸로 수정 */
+    max-height: 600px;
+    /* 높이 이걸로 수정 */
+    width: 20%;
+    /* 20%만 유동적으로 먹게 설정*/
+    overflow: visible;
     background-color: white;
     border: 2px solid black;
     border-radius: 0;
-    max-height: 600px;
-    overflow: visible;
     position: relative;
 }
 
@@ -18,7 +23,6 @@
     width: 100%;
     /*현재 부모(tree-panel) 기준으로 꽉차게 설정되어 있음*/
     box-sizing: border-box;
-    /*padding을 포함해 100% 계산*/
     padding: 8px;
     border-bottom: 1px solid #ccc;
     background-color: #f9f9f9;
@@ -27,9 +31,7 @@
 
 .tree-search-input {
     width: 100%;
-    /*현재 부모(tree-panel) 기준으로 꽉차게 설정되어 있음*/
     box-sizing: border-box;
-    /*padding을 포함해 100% 계산*/
     padding: 6px 8px;
     font-size: 14px;
     border: 1px solid white;
@@ -50,13 +52,19 @@
 .ldap-tree {
     background-color: white;
     border-top: 2px solid black;
-    border-bottom: 2px solid black;
     overflow-x: auto;
+    overflow-y: auto;
     margin-top: 0;
     margin-bottom: 0;
-    width: max-content;
-    /*부모(tree-panel) 기준이 아닌 내용 크기만큼만 확장됨*/
+    flex-grow: 1;
+    width: 100%;
     white-space: nowrap;
+}
+
+.ldap-tree li {
+    padding: 0;
+    margin: 0;
+    list-style: none;
 }
 
 .detail-panel {
@@ -65,8 +73,12 @@
     padding: 0px;
     border-radius: 0;
     border: 2px solid black;
-    max-height: auto;
-    overflow-y: auto;
+    height: 600px;
+    /* 높이 이걸로 수정 */
+    max-height: 600px;
+    /* 높이 이걸로 수정 */
+    display: flex;
+    flex-direction: column;
     border-left: 1px solid #ccc;
 }
 
@@ -74,6 +86,7 @@
     height: 62px;
     /* tree-search와 같은 높이 */
     padding: 0px;
+    flex-shrink: 0;
     background-color: #f9f9f9;
     border-bottom: 2px solid black;
     box-sizing: border-box;
@@ -93,24 +106,60 @@
 
 .detail-header h3 {
     margin: 0;
-    /* h 태그는 기본적으로 마진 가짐, 마진 제거 */
     font-size: 14px;
     font-weight: 600;
     color: black;
     padding-right: 12px;
 }
 
-.detail-panel table {
+.detail-content-header {
+    padding-left: 10px;
+    display: flex;
+    font-weight: bold;
+    background-color: #f5f5f5;
+}
+
+.col-attr,
+.col-value {
+    padding: 8px;
+    border-right: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+.col-attr {
+    width: 30%;
+}
+
+.col-value {
+    width: 70%;
+    border-right: none;
+}
+
+.detail-content-scroll {
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.detail-content-scroll table {
     width: 100%;
     border-collapse: collapse;
+    table-layout: fixed;
     margin-top: 0px;
 }
 
-.detail-panel th,
-.detail-panel td {
+.detail-content-scroll td {
     border: 1px solid #ccc;
     padding: 8px;
     text-align: left;
+    word-break: break-all;
+}
+
+.detail-content-scroll td:first-child {
+    width: 30%;
+}
+
+.detail-content-scroll td:last-child {
+    width: 70%;
 }
 
 .toggle-btn {
@@ -136,7 +185,8 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    line-height: 10px;
+    height: 24px;
+    line-height: 24px;
 }
 
 

@@ -207,44 +207,43 @@ const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, setShowModifyMod
                             {selectedDN ? <h3>{selectedDN}</h3> : <p>좌측 트리에서 RDN 선택</p>}
                         </div>
                     </div>
-
-                    {selectedDN ? (
-                        <>
-                            {entryAttributes ? (
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th>속성명</th>
-                                            <th>값</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {Object.entries(entryAttributes).flatMap(([key, value]) => {
-                                            if (Array.isArray(value)) {
-                                                return value.map((v, idx) => (
-                                                    <tr key={`${key}-${idx}`}>
-                                                        <td>{key}</td>
-                                                        <td>{v}</td>
-                                                    </tr>
-                                                ));
-                                            } else {
-                                                return (
-                                                    <tr key={key}>
-                                                        <td>{key}</td>
-                                                        <td>{value}</td>
-                                                    </tr>
-                                                );
-                                            }
-                                        })}
-                                    </tbody>
-                                </table>
-                            ) : (
-                                <p>속성 없음</p>
-                            )}
-                        </>
-                    ) : (
-                        <p>좌측 트리에서 RDN을 클릭하면 속성이 표시됩니다.</p>
-                    )}
+                    <div className="detail-content-header">
+                        <div className="col-attr">속성명</div>
+                        <div className="col-value">값</div>
+                    </div>
+                    <div className="detail-content-scroll">
+                        {selectedDN ? (
+                            <>
+                                {entryAttributes ? (
+                                    <table>
+                                        <tbody className="scrollable-tbody">
+                                            {Object.entries(entryAttributes).flatMap(([key, value]) => {
+                                                if (Array.isArray(value)) {
+                                                    return value.map((v, idx) => (
+                                                        <tr key={`${key}-${idx}`}>
+                                                            <td>{key}</td>
+                                                            <td>{v}</td>
+                                                        </tr>
+                                                    ));
+                                                } else {
+                                                    return (
+                                                        <tr key={key}>
+                                                            <td>{key}</td>
+                                                            <td>{value}</td>
+                                                        </tr>
+                                                    );
+                                                }
+                                            })}
+                                        </tbody>
+                                    </table>
+                                ) : (
+                                    <p>속성 없음</p>
+                                )}
+                            </>
+                        ) : (
+                            <p>좌측 트리에서 RDN을 클릭하면 속성이 표시됩니다.</p>
+                        )}
+                    </div>
                 </div>
             </div>
         </div>
