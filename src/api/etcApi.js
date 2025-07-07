@@ -7,7 +7,7 @@ export const exportLdif = async (exportData) => {
         const response = await axios.post(`${BASE_URL}/ldap/etc/export_ldif`, exportData, {
             headers: {
                 "Content-Type": "application/json",
-                "Authorization": `Bearer ${localStorage.getItem("token")}`, // ✅ JWT 인증 추가
+                "Authorization": `Bearer ${localStorage.getItem("token")}`,
             },
         });
         return response.data;
@@ -17,12 +17,38 @@ export const exportLdif = async (exportData) => {
     }
 };
 
+export const exportLdifDownload = async (exportData) => {
+    try {
+        const response = await axios.post(`${BASE_URL}/ldap/etc/export_ldif_download`, exportData, {
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${localStorage.getItem("token")}`,
+            },
+            responseType: "blob",
+        });
+
+        const blob = new Blob([response.data], { type: "text/plain;charset=utf-8" });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "exported_ldap.ldif";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+    } catch (error) {
+        console.error("브라우저 다운로드 실패:", error);
+        throw new Error("브라우저 다운로드 실패");
+    }
+};
+
+
 export const importLdif = async (importData) => {
     try {
         const response = await axios.post(`${BASE_URL}/ldap/etc/import_ldif`, importData, {
             headers: {
                 "Content-Type": "application/json",
-                "Authorization": `Bearer ${localStorage.getItem("token")}`, // ✅ JWT 인증 추가
+                "Authorization": `Bearer ${localStorage.getItem("token")}`,
             },
         });
         return response.data;
