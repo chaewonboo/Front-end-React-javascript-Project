@@ -13,6 +13,9 @@ const EntryModifyPage = ({ open, onClose, baseDn }) => {
     useEffect(() => {
         if (open && baseDn) {
             setOldDN(baseDn);
+
+            const rdn = baseDn.split(',')[0];
+            setNewRDN(rdn);
         }
     }, [open, baseDn]);
 
@@ -39,13 +42,14 @@ const EntryModifyPage = ({ open, onClose, baseDn }) => {
                 <button className="modal-close-btn" onClick={onClose}>
                     <IoIosCloseCircleOutline />
                 </button>
-                <h2>| 엔트리 수정</h2>
+                <h2>| 엔트리 RDN 수정</h2>
                 <div className="form-group-old">
                     <label>기존 RDN (Old RDN)</label>
                     <input
                         type="text"
                         value={oldDN}
                         onChange={(e) => setOldDN(e.target.value)}
+                        readOnly
                     />
                 </div>
                 <div className="form-group-new">

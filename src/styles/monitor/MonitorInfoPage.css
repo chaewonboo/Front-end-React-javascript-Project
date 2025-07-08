@@ -1,3 +1,10 @@
+.monitor-info-container h2 {
+    margin-top: 0px;
+    margin-bottom: 15px;
+    color: rgb(86, 121, 196);
+    text-align: left;
+}
+
 .tree-detail-layout {
     display: flex;
     gap: 0px;

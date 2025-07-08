@@ -47,7 +47,7 @@ const MegaMenu = ({
                 { name: "엔트리 추가", page: "entryAdd" },
                 { name: "엔트리 복사", page: "entryCopy" },
                 { name: "엔트리 삭제", page: "entryDelete" },
-                { name: "엔트리 수정", page: "entryModify" },
+                { name: "엔트리 RDN 수정", page: "entryModify" },
                 { name: "엔트리 이동", page: "entryMove" },
                 { name: "엔트리 검색", page: "entrySearch" }
             ]

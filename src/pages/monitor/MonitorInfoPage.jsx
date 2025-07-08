@@ -3,6 +3,11 @@ import "../../styles/monitor/MonitorInfoPage.css";
 import ContextMenu from "../../components/ContextMenu";
 import { searchEntry } from "../../api/entryApi";
 import EntryAddPage from "../entry/EntryAddPage";
+import EntryCopyPage from "../entry/EntryCopyPage";
+import EntryMovePage from "../entry/EntryMovePage";
+import ImportLdifPage from "../etc/ImportLdifPage";
+import ExportLdifPage from "../etc/ExportLdifPage";
+import EntryModifyPage from "../entry/EntryModifyPage";
 import { CiCircleMinus, CiCirclePlus } from "react-icons/ci";
 import { FaPlusSquare, FaMinusSquare, FaEdit, FaInfoCircle } from "react-icons/fa";
 import { CiMenuKebab } from "react-icons/ci";
@@ -86,6 +91,15 @@ const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, setShowModifyMod
 
     const [showAddEntryModal, setShowAddEntryModal] = useState(false);
     const [addEntryBaseDn, setAddEntryBaseDn] = useState("");
+    const [showCopyEntryModal, setShowCopyEntryModal] = useState(false);
+    const [copyEntryBaseDn, setCopyEntryBaseDn] = useState("");
+    const [showMoveEntryModal, setShowMoveEntryModal] = useState(false);
+    const [moveEntryBaseDn, setMoveEntryBaseDn] = useState("");
+    const [showImportLdifModal, setShowImportLdifModal] = useState(false);
+    const [showExportLdifModal, setShowExportLdifModal] = useState(false);
+    const [showModifyRdnModal, setShowModifyRdnModal] = useState(false);
+    const [modifyRdnBaseDn, setModifyRdnBaseDn] = useState("");
+
 
     useEffect(() => {
         const fetchData = async () => {
@@ -140,6 +154,7 @@ const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, setShowModifyMod
 
     return (
         <div className="monitor-info-container">
+            <h2>| LDAP Monitor Info</h2>
             <div className="tree-detail-layout">
                 <div className="tree-panel">
                     <div className="tree-search">
@@ -162,9 +177,30 @@ const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, setShowModifyMod
                                             setAddEntryBaseDn(selectedDN);
                                             setShowAddEntryModal(true);
                                         }
-                                        else if (action === "delete") setShowDeleteModal(true);
-                                        else if (action === "rename") setShowModifyModal(true);
-                                        else if (action === "export") console.log("내보내기!");
+                                        else if (action === "delete") {
+                                            setShowDeleteModal(true);
+                                        }
+                                        else if (action === "modify") {
+                                            setShowModifyModal(true);
+                                        }
+                                        else if (action === "modifyRDN") {
+                                            setModifyRdnBaseDn(selectedDN);
+                                            setShowModifyRdnModal(true);
+                                        }
+                                        else if (action === "copy") {
+                                            setCopyEntryBaseDn(selectedDN);
+                                            setShowCopyEntryModal(true);
+                                        }
+                                        else if (action === "move") {
+                                            setMoveEntryBaseDn(selectedDN);
+                                            setShowMoveEntryModal(true);
+                                        }
+                                        else if (action === "import") {
+                                            setShowImportLdifModal(true);
+                                        }
+                                        else if (action === "export") {
+                                            setShowExportLdifModal(true);
+                                        }
                                     }}
                                 />
                             )}
@@ -172,7 +208,33 @@ const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, setShowModifyMod
                         {showAddEntryModal && (
                             <EntryAddPage open={showAddEntryModal} onClose={() => setShowAddEntryModal(false)} baseDn={addEntryBaseDn} />
                         )}
-
+                        {showCopyEntryModal && (
+                            <EntryCopyPage
+                                open={showCopyEntryModal}
+                                onClose={() => setShowCopyEntryModal(false)}
+                                baseDn={copyEntryBaseDn}
+                            />
+                        )}
+                        {showMoveEntryModal && (
+                            <EntryMovePage
+                                open={showMoveEntryModal}
+                                onClose={() => setShowMoveEntryModal(false)}
+                                baseDn={moveEntryBaseDn}
+                            />
+                        )}
+                        {showImportLdifModal && (
+                            <ImportLdifPage open={showImportLdifModal} onClose={() => setShowImportLdifModal(false)} />
+                        )}
+                        {showExportLdifModal && (
+                            <ExportLdifPage open={showExportLdifModal} onClose={() => setShowExportLdifModal(false)} />
+                        )}
+                        {showModifyRdnModal && (
+                            <EntryModifyPage
+                                open={showModifyRdnModal}
+                                onClose={() => setShowModifyRdnModal(false)}
+                                baseDn={modifyRdnBaseDn}
+                            />
+                        )}
                     </div>
 
                     {loading ? (
@@ -201,7 +263,6 @@ const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, setShowModifyMod
                             <FaMinusSquare onClick={() => setShowDeleteModal(true)} style={{ cursor: "pointer" }} />
                             <FaEdit onClick={() => setShowModifyModal(true)} style={{ cursor: "pointer" }} />
                             <FaInfoCircle onClick={() => setShowSearchModal(true)} style={{ cursor: "pointer" }} />
-
                         </div>
                         <div className="detail-title">
                             {selectedDN ? <h3>{selectedDN}</h3> : <p>좌측 트리에서 RDN 선택</p>}
