@@ -4,7 +4,7 @@ import { IoIosCloseCircleOutline } from "react-icons/io";
 
 const LogContentModal = ({ filename, content, onClose }) => {
     return (
-        <div className="log-content-modal">
+        <div className="log-content-modal" onClick={(e) => e.stopPropagation()}>
             <button className="modal-close-btn" onClick={onClose}>
                 <IoIosCloseCircleOutline />
             </button>

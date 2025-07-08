@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "../../styles/log/LogPage.css";
 import LogContentModal from "./LogContentModal";
+import { IoIosCloseCircleOutline } from "react-icons/io";
 
 import {
     fetchAccessLogs,
@@ -17,7 +18,7 @@ const TABS = {
     replication: { label: "Replication 로그", fetcher: fetchReplicationLogs },
 };
 
-const AccessLogPage = () => {
+const AccessLogPage = ({ open, onClose }) => {
     const [selectedTab, setSelectedTab] = useState("access");
     const [logs, setLogs] = useState([]);
     const [loading, setLoading] = useState(false);
@@ -26,6 +27,12 @@ const AccessLogPage = () => {
     const [modalVisible, setModalVisible] = useState(false);
     const [selectedLogFile, setSelectedLogFile] = useState("");
     const [logContent, setLogContent] = useState("");
+
+    useEffect(() => {
+        if (open) {
+            loadLogs(selectedTab);
+        }
+    }, [open, selectedTab]);
 
     const loadLogs = async (tab) => {
         setLoading(true);
@@ -51,49 +58,56 @@ const AccessLogPage = () => {
         }
     };
 
-    useEffect(() => {
-        loadLogs(selectedTab);
-    }, [selectedTab]);
+    if (!open) return null;
 
     return (
-        <div className="log-page-container">
-            <h2>| LDAP 서버 로그 조회</h2>
-            <div className="tab-buttons">
-                {Object.entries(TABS).map(([key, { label }]) => (
-                    <button
-                        key={key}
-                        className={key === selectedTab ? "active" : ""}
-                        onClick={() => setSelectedTab(key)}
-                    >
-                        {label}
+        <>
+            <div className="log-modal">
+                <div className="log-modal-content" onClick={(e) => e.stopPropagation()}>
+                    <button className="modal-close-btn" onClick={onClose}>
+                        <IoIosCloseCircleOutline />
                     </button>
-                ))}
+                    <h2>| LDAP 서버 로그 조회</h2>
+                    <div className="tab-buttons">
+                        {Object.entries(TABS).map(([key, { label }]) => (
+                            <button
+                                key={key}
+                                className={key === selectedTab ? "active" : ""}
+                                onClick={() => setSelectedTab(key)}
+                            >
+                                {label}
+                            </button>
+                        ))}
+                    </div>
+
+                    {loading ? (
+                        <p>로딩 중...</p>
+                    ) : error ? (
+                        <p className="error-message">에러 발생: {error}</p>
+                    ) : logs.length > 0 ? (
+                        <ul className="log-list">
+                            {logs.map((log, index) => (
+                                <li key={index} onClick={() => openLogContent(log)}>
+                                    {log}
+                                </li>
+                            ))}
+                        </ul>
+                    ) : (
+                        <p>로그 파일이 없습니다.</p>
+                    )}
+                </div>
             </div>
 
-            {loading ? (
-                <p>로딩 중...</p>
-            ) : error ? (
-                <p className="error-message">에러 발생: {error}</p>
-            ) : logs.length > 0 ? (
-                <ul className="log-list">
-                    {logs.map((log, index) => (
-                        <li key={index} onClick={() => openLogContent(log)}>
-                            {log}
-                        </li>
-                    ))}
-                </ul>
-            ) : (
-                <p>로그 파일이 없습니다.</p>
-            )}
-
             {modalVisible && (
-                <LogContentModal
-                    filename={selectedLogFile}
-                    content={logContent}
-                    onClose={() => setModalVisible(false)}
-                />
+                <div className="log-content-overlay">
+                    <LogContentModal
+                        filename={selectedLogFile}
+                        content={logContent}
+                        onClose={() => setModalVisible(false)}
+                    />
+                </div>
             )}
-        </div>
+        </>
     );
 };
 

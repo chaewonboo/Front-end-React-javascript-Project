@@ -25,7 +25,8 @@ const MegaMenu = ({
     setShowSyncInfoRegisterModal,
     setShowSyncMapRegisterModal,
     setShowSyncConfigUpdateModal,
-    setShowSyncExecuteModal
+    setShowSyncExecuteModal,
+    setShowLogPageModal
 }) => { // setCurrentPage 받기
     const [activeMenu, setActiveMenu] = useState(null);
 
@@ -38,15 +39,15 @@ const MegaMenu = ({
         {
             id: "attribute", title: "어트리뷰트", subItems: [
                 { name: "어트리뷰트 추가", page: "addAttribute" },
-                { name: "어트리뷰트 수정", page: "modifyAttribute" },
                 { name: "어트리뷰트 삭제", page: "deleteAttribute" },
+                { name: "어트리뷰트 수정", page: "modifyAttribute" },
                 { name: "어트리뷰트 정보", page: "searchAttribute" }]
         },
         {
             id: "entry", title: "엔트리", subItems: [
                 { name: "엔트리 추가", page: "entryAdd" },
-                { name: "엔트리 복사", page: "entryCopy" },
                 { name: "엔트리 삭제", page: "entryDelete" },
+                { name: "엔트리 복사", page: "entryCopy" },
                 { name: "엔트리 RDN 수정", page: "entryModify" },
                 { name: "엔트리 이동", page: "entryMove" },
                 { name: "엔트리 검색", page: "entrySearch" }
@@ -54,7 +55,7 @@ const MegaMenu = ({
         },
         {
             id: "log", title: "로그", subItems: [
-                { name: "로그 전체 조회", page: "Log" }]
+                { name: "LDAP 서버 로그 조회", page: "Log" }]
         },
         {
             id: "schema", title: "스키마", subItems: [
@@ -124,6 +125,8 @@ const MegaMenu = ({
                                             setShowMoveEntryModal(true);
                                         } else if (sub.page === "entrySearch") {
                                             setShowSearchEntryModal(true);
+                                        } else if (sub.page === "Log") {
+                                            setShowLogPageModal(true);
                                         } else if (sub.page === "schemaSearch") {
                                             setShowSearchSchemaModal(true);
                                         } else if (sub.page === "allSchemaSearch") {

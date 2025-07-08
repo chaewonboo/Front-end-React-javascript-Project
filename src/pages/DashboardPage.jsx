@@ -58,6 +58,9 @@ const DashboardPage = () => {
     const [showMoveEntryModal, setShowMoveEntryModal] = useState(false);
     const [showSearchEntryModal, setShowSearchEntryModal] = useState(false);
 
+    // Log Menu 연결
+    const [showLogPageModal, setShowLogPageModal] = useState(false);
+
     // Schema Menu 연결
     const [showSearchSchemaModal, setShowSearchSchemaModal] = useState(false);
     const [showAllSchemaSearchModal, setShowAllSchemaSearchModal] = useState(false);
@@ -143,6 +146,7 @@ const DashboardPage = () => {
                         setShowSyncMapRegisterModal={setShowSyncMapRegisterModal}
                         setShowSyncConfigUpdateModal={setShowSyncConfigUpdateModal}
                         setShowSyncExecuteModal={setShowSyncExecuteModal}
+                        setShowLogPageModal={setShowLogPageModal}
                     /> {/* 메뉴 클릭 시 페이지 변경 */}
                 </div>
 
@@ -167,24 +171,6 @@ const DashboardPage = () => {
 
             {/* 메인 컨텐츠 영역 */}
             <div className="main-content">
-                {currentPage === "entrySearch" && <EntrySearchPage />}
-                {currentPage === "entryAdd" && <EntryAddPage />}
-                {currentPage === "entryModify" && <EntryModifyPage />}
-                {currentPage === "entryDelete" && <EntryDeletePage />}
-                {currentPage === "entryCopy" && <EntryCopyPage />}
-                {currentPage === "entryMove" && <EntryMovePage />}
-                {currentPage === "addAttribute" && <AddAttributePage />}
-                {currentPage === "modifyAttribute" && <ModifyAttributePage />}
-                {currentPage === "deleteAttribute" && <DeleteAttributePage />}
-                {currentPage === "searchAttribute" && <SearchAttributePage />}
-                {currentPage === "schemaSearch" && <SchemaSearchPage />}
-                {currentPage === "allSchemaSearch" && <AllSchemaSearchPage />}
-                {currentPage === "schemaRegister" && <RegisterSchemaPage />}
-                {currentPage === "schemaDelete" && <DeleteSchemaPage />}
-                {currentPage === "registerAttributeType" && <AttributeTypeRegisterPage />}
-                {currentPage === "attributeTypeBatchRegister" && <AttributeTypeBatchRegisterPage />}
-                {currentPage === "attributeTypeDelete" && <AttributeTypeDeletePage />}
-                {currentPage === "Log" && <LogPage />}
                 {currentPage === "serverStatus" && <ServerStatusPage />}
                 {/*{currentPage === "monitorInfo" && <MonitorInfoPage />}*/}
                 {currentPage === "monitorInfo" && (
@@ -197,13 +183,7 @@ const DashboardPage = () => {
                         setSelectedDN={setSelectedDN}
                     />
                 )}
-                {currentPage === "exportLdif" && <ExportLdifPage />}
-                {currentPage === "importLdif" && <ImportLdifPage />}
                 {currentPage === "syncSearch" && <SyncSearchPage />}
-                {currentPage === "syncInfoRegister" && <SyncInfoRegisterPage />}
-                {currentPage === "syncMapRegister" && <SyncMapRegisterPage />}
-                {currentPage === "syncExecute" && <SyncExecutePage />}
-                {currentPage === "syncConfigUpdate" && <SyncConfigUpdatePage />}
             </div>
 
             {/*Attribute Menu 관련 설정*/}
@@ -271,6 +251,14 @@ const DashboardPage = () => {
                 onClose={() => setShowSearchEntryModal(false)}
                 baseDn={selectedDN}
             />
+
+            {/*Log Menu 관련 설정*/}
+            {showLogPageModal && (
+                <LogPage
+                    open={showLogPageModal}
+                    onClose={() => setShowLogPageModal(false)}
+                />
+            )}
 
             {/*Schema Menu 관련 설정*/}
             {showSearchSchemaModal && (

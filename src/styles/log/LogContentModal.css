@@ -1,8 +1,18 @@
-.log-content-modal {
+.log-content-overlay {
     position: fixed;
-    top: 10%;
-    left: 50%;
-    transform: translateX(-50%);
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10001;
+}
+
+.log-content-modal {
+    position: relative;
     width: 80%;
     max-height: 80%;
     background: #fff;
@@ -10,7 +20,7 @@
     border-radius: 10px;
     padding: 20px;
     overflow-y: auto;
-    z-index: 1000;
+    z-index: 10002;
 }
 
 .log-content-modal h3 {
@@ -28,6 +38,7 @@
     border: none;
     font-size: 24px;
     cursor: pointer;
+    z-index: 10003;
 }
 
 .log-content-box {
