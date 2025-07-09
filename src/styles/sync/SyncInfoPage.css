@@ -29,3 +29,11 @@
     border: none;
     cursor: pointer;
 }
+
+.sync-dn {
+    margin-top: 0px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #6192c0;
+    word-break: break-all;
+}

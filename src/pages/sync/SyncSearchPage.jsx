@@ -9,6 +9,7 @@ import SyncMapRegisterPage from "./SyncMapRegisterPage";
 import SyncConfigUpdatePage from "./SyncConfigUpdatePage";
 import SyncExecutePage from "./SyncExecutePage";
 import SyncLogPage from "./SyncLogPage";
+import SyncAllInfoPage from "./SyncAllInfoPage";
 
 const parseQuartzCron = (cron) => {
     // Quart Cron 공식 날짜 변경 함수 정의
@@ -68,6 +69,8 @@ const SyncSearchPage = () => {
     const [showUpdateModal, setShowUpdateModal] = useState(false);
     const [showExecuteModal, setShowExecuteModal] = useState(false);
     const [logSystemName, setLogSystemName] = useState(null);
+    const [showAllInfoModal, setShowAllInfoModal] = useState(false);
+    const [selectedItem, setSelectedItem] = useState(null);
 
     useEffect(() => {
         const loadData = async () => {
@@ -149,7 +152,9 @@ const SyncSearchPage = () => {
                 <button className="icon-btn" onClick={() => setShowExecuteModal(true)}>
                     <FaRunning /> Sync Run
                 </button>
-                <button className="icon-btn"><FaInfoCircle /> 정보</button>
+                <button className="icon-btn" onClick={() => setShowAllInfoModal(true)}>
+                    <FaInfoCircle /> Sync 정보
+                </button>
             </div>
             {error && <p className="error">{error}</p>}
             <table>
@@ -226,6 +231,23 @@ const SyncSearchPage = () => {
             )}
             {logSystemName && (
                 <SyncLogPage systemName={logSystemName} onClose={() => setLogSystemName(null)} />
+            )}
+            {showAllInfoModal && (
+                <SyncAllInfoPage
+                    syncList={syncList}
+                    onClose={() => setShowAllInfoModal(false)}
+                    onSelectItem={(item) => {
+                        setSelectedItem(item);
+                        setShowAllInfoModal(false); // 목록 모달은 닫기
+                    }}
+                />
+            )}
+
+            {selectedItem && (
+                <SyncInfoPage
+                    item={selectedItem}
+                    onClose={() => setSelectedItem(null)}
+                />
             )}
         </div>
     );

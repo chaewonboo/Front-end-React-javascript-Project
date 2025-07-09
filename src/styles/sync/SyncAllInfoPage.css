@@ -1,0 +1,62 @@
+.scroll-container {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+.sync-list {
+    margin-top: 0px;
+    margin-bottom: 0px;
+    list-style: none;
+    padding: 0;
+}
+
+.sync-list li {
+    margin-top: 0px;
+    margin-bottom: 0px;
+    padding: 0px;
+}
+
+.sync-select-btn {
+    width: 100%;
+    padding: 8px;
+    text-align: left;
+    color: black;
+    border: black;
+    background-color: #f4f4f4;
+    margin-bottom: 5px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.sync-select-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.sync-info-modal {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    max-width: 800px;
+    width: 80vw;
+    min-height: 400px;
+    max-height: 80vh;
+    overflow-y: auto;
+    overflow-x: auto;
+    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
