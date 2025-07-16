@@ -5,6 +5,7 @@ import { IoIosCloseCircleOutline } from "react-icons/io";
 
 const EntryDeletePage = ({ open, onClose, baseDn }) => {
     const [distinguishedName, setDistinguishedName] = useState("");
+    const [includeSubtree, setIncludeSubtree] = useState(false);
     const [message, setMessage] = useState("");
 
     useEffect(() => {
@@ -15,7 +16,10 @@ const EntryDeletePage = ({ open, onClose, baseDn }) => {
 
     const handleDelete = async () => {
         try {
-            const requestData = { distinguishedName };
+            const requestData = {
+                distinguishedName,
+                includeSubtree,
+            };
             const response = await deleteEntry(requestData);
             setMessage(`삭제 완료: ${response}`);
         } catch (error) {
@@ -39,6 +43,16 @@ const EntryDeletePage = ({ open, onClose, baseDn }) => {
                         value={distinguishedName}
                         onChange={(e) => setDistinguishedName(e.target.value)}
                     />
+                </div>
+                <div className="form-group checkbox-group">
+                    <label>
+                        <input
+                            type="checkbox"
+                            checked={includeSubtree}
+                            onChange={(e) => setIncludeSubtree(e.target.checked)}
+                        />
+                        하위 엔트리 포함 삭제
+                    </label>
                 </div>
                 <div className="button-row">
                     <button className="cancel-btn" onClick={onClose}>닫기</button>

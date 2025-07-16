@@ -199,6 +199,7 @@ const DashboardPage = () => {
                     isModal={true}
                     selectedDN={selectedDN}
                     onClose={() => setShowDeleteAttrModal(false)}
+                    baseDn={selectedDN}
                 />
             )}
             {showModifyAttrModal && selectedDN && (
@@ -232,7 +233,11 @@ const DashboardPage = () => {
                 />
             )}
             {showDeleteEntryModal && (
-                <EntryDeletePage open={showDeleteEntryModal} onClose={() => setShowDeleteEntryModal(false)} />
+                <EntryDeletePage
+                    open={showDeleteEntryModal}
+                    onClose={() => setShowDeleteEntryModal(false)}
+                    baseDn={selectedDN}
+                />
             )}
             <EntryModifyPage
                 open={showModifyEntryModal}

@@ -95,3 +95,18 @@ input {
     color: red;
     text-align: center;
 }
+
+.checkbox-group label {
+    font-weight: normal;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.checkbox-group input[type="checkbox"] {
+    margin-top: 4px !important;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}

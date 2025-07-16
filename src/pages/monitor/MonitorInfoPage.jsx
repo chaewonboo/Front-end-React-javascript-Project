@@ -3,6 +3,7 @@ import "../../styles/monitor/MonitorInfoPage.css";
 import ContextMenu from "../../components/ContextMenu";
 import { searchEntry } from "../../api/entryApi";
 import EntryAddPage from "../entry/EntryAddPage";
+import EntryDeletePage from "../entry/EntryDeletePage";
 import EntryCopyPage from "../entry/EntryCopyPage";
 import EntryMovePage from "../entry/EntryMovePage";
 import ImportLdifPage from "../etc/ImportLdifPage";
@@ -82,7 +83,7 @@ const TreeNode = ({ node, nodeKey, depth = 0, onNodeClick, searchText, selectedD
     );
 };
 
-const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, setShowModifyModal, setShowSearchModal, selectedDN, setSelectedDN }) => {
+const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, setShowModifyModal, setShowSearchModal, selectedDN, setSelectedDN, showDeleteEntryModal }) => {
     const [treeData, setTreeData] = useState(null);
     const [loading, setLoading] = useState(true);
     const [entryAttributes, setEntryAttributes] = useState(null);
@@ -99,7 +100,7 @@ const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, setShowModifyMod
     const [showExportLdifModal, setShowExportLdifModal] = useState(false);
     const [showModifyRdnModal, setShowModifyRdnModal] = useState(false);
     const [modifyRdnBaseDn, setModifyRdnBaseDn] = useState("");
-
+    const [deleteEntryBaseDn, setDeleteEntryBaseDn] = useState("");
 
     useEffect(() => {
         const fetchData = async () => {
@@ -178,6 +179,7 @@ const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, setShowModifyMod
                                             setShowAddEntryModal(true);
                                         }
                                         else if (action === "delete") {
+                                            setDeleteEntryBaseDn(selectedDN);
                                             setShowDeleteModal(true);
                                         }
                                         else if (action === "modify") {
@@ -207,6 +209,13 @@ const MonitorInfoPage = ({ setShowAddModal, setShowDeleteModal, setShowModifyMod
                         </div>
                         {showAddEntryModal && (
                             <EntryAddPage open={showAddEntryModal} onClose={() => setShowAddEntryModal(false)} baseDn={addEntryBaseDn} />
+                        )}
+                        {showDeleteEntryModal && (
+                            <EntryDeletePage
+                                open={showDeleteEntryModal}
+                                onClose={() => setShowDeleteModal(false)}
+                                baseDn={deleteEntryBaseDn}
+                            />
                         )}
                         {showCopyEntryModal && (
                             <EntryCopyPage
