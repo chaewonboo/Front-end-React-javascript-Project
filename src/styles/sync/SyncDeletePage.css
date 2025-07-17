@@ -1,0 +1,81 @@
+.sync-delete-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.sync-delete-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    width: 400px;
+    position: relative;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.sync-delete-content h2 {
+    margin-top: 0px;
+    margin-bottom: 15px;
+    color: rgb(86, 121, 196);
+    text-align: left;
+}
+
+.modal-close-btn {
+    background: none;
+    border: none;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    cursor: pointer;
+}
+
+.sync-delete-content label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.sync-delete-content select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.button-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.del-cancel-btn,
+.del-submit-btn {
+    padding: 8px 16px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.del-cancel-btn {
+    background-color: #ccc;
+    color: #000;
+}
+
+.del-submit-btn {
+    background-color: #d9534f;
+    color: white;
+}
+
+.result-message {
+    margin-top: 15px;
+    color: #333;
+}

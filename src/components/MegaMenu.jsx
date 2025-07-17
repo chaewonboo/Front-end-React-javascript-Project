@@ -25,6 +25,7 @@ const MegaMenu = ({
     setShowSyncInfoRegisterModal,
     setShowSyncMapRegisterModal,
     setShowSyncConfigUpdateModal,
+    setShowSyncDeleteModal,
     setShowSyncExecuteModal,
     setShowLogPageModal
 }) => { // setCurrentPage 받기
@@ -73,6 +74,7 @@ const MegaMenu = ({
                 { name: "Sync 등록", page: "syncInfoRegister" },
                 { name: "Mapping 등록", page: "syncMapRegister" },
                 { name: "Sync 수정", page: "syncConfigUpdate" },
+                { name: "Sync 삭제", page: "syncDelete" },
                 { name: "Sync Run", page: "syncExecute" }
             ]
         },
@@ -151,6 +153,8 @@ const MegaMenu = ({
                                             setShowSyncMapRegisterModal(true);
                                         } else if (sub.page === "syncConfigUpdate") {
                                             setShowSyncConfigUpdateModal(true);
+                                        } else if (sub.page === "syncDelete") {
+                                            setShowSyncDeleteModal(true);
                                         } else if (sub.page === "syncExecute") {
                                             setShowSyncExecuteModal(true);
                                         } else {

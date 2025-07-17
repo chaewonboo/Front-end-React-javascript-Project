@@ -32,6 +32,7 @@ import SyncInfoRegisterPage from "./sync/SyncInfoRegisterPage";
 import SyncMapRegisterPage from "./sync/SyncMapRegisterPage";
 import SyncExecutePage from "./sync/SyncExecutePage";
 import SyncConfigUpdatePage from "./sync/SyncConfigUpdatePage";
+import SyncDeletePage from "./sync/SyncDeletePage";
 
 import ExportLdifPage from "./etc/ExportLdifPage";
 import ImportLdifPage from "./etc/ImportLdifPage";
@@ -79,6 +80,7 @@ const DashboardPage = () => {
     const [showSyncMapRegisterModal, setShowSyncMapRegisterModal] = useState(false);
     const [showSyncConfigUpdateModal, setShowSyncConfigUpdateModal] = useState(false);
     const [showSyncExecuteModal, setShowSyncExecuteModal] = useState(false);
+    const [showSyncDeleteModal, setShowSyncDeleteModal] = useState(false);
 
     const [selectedDN, setSelectedDN] = useState(null);
 
@@ -145,6 +147,7 @@ const DashboardPage = () => {
                         setShowSyncInfoRegisterModal={setShowSyncInfoRegisterModal}
                         setShowSyncMapRegisterModal={setShowSyncMapRegisterModal}
                         setShowSyncConfigUpdateModal={setShowSyncConfigUpdateModal}
+                        setShowSyncDeleteModal={setShowSyncDeleteModal}
                         setShowSyncExecuteModal={setShowSyncExecuteModal}
                         setShowLogPageModal={setShowLogPageModal}
                     /> {/* 메뉴 클릭 시 페이지 변경 */}
@@ -323,6 +326,12 @@ const DashboardPage = () => {
             )}
             {showSyncConfigUpdateModal && (
                 <SyncConfigUpdatePage onClose={() => setShowSyncConfigUpdateModal(false)} />
+            )}
+            {showSyncDeleteModal && (
+                <SyncDeletePage
+                    open={showSyncDeleteModal}
+                    onClose={() => setShowSyncDeleteModal(false)}
+                />
             )}
             {showSyncExecuteModal && (
                 <SyncExecutePage onClose={() => setShowSyncExecuteModal(false)} />

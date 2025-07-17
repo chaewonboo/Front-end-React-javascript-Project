@@ -110,3 +110,19 @@ export const fetchSyncLog = async (systemName) => {
         throw new Error(error.response?.data || "로그 조회 실패");
     }
 };
+
+export const deleteSyncConfig = async ({ systemName, includeSubtree }) => {
+    const distinguishedName = `systemName=${systemName},ou=syncConfigs,o=dsmentoring`;
+
+    const response = await axios.post(`${BASE_URL}/ldap/sync/delete`, {
+        distinguishedName: distinguishedName,
+        includeSubtree: includeSubtree ?? true
+    }, {
+        headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+            "Content-Type": "application/json"
+        }
+    });
+
+    return response.data;
+};

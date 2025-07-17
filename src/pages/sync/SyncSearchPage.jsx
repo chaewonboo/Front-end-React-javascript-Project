@@ -3,6 +3,7 @@ import "../../styles/sync/SyncSearchPage.css";
 import { fetchSyncConfigs, updateSyncConfig, runSyncJob, initializeSyncConfig } from "../../api/syncApi";
 import SyncInfoPage from "./SyncInfoPage";
 import { FaPlusSquare, FaMinusSquare, FaEdit, FaInfoCircle } from "react-icons/fa";
+import { MdOutlineDeleteForever } from "react-icons/md";
 import { FaRunning } from "react-icons/fa";
 import SyncInfoRegisterPage from "./SyncInfoRegisterPage";
 import SyncMapRegisterPage from "./SyncMapRegisterPage";
@@ -10,6 +11,7 @@ import SyncConfigUpdatePage from "./SyncConfigUpdatePage";
 import SyncExecutePage from "./SyncExecutePage";
 import SyncLogPage from "./SyncLogPage";
 import SyncAllInfoPage from "./SyncAllInfoPage";
+import SyncDeletePage from "./SyncDeletePage";
 
 const parseQuartzCron = (cron) => {
     // Quart Cron 공식 날짜 변경 함수 정의
@@ -71,8 +73,19 @@ const SyncSearchPage = () => {
     const [logSystemName, setLogSystemName] = useState(null);
     const [showAllInfoModal, setShowAllInfoModal] = useState(false);
     const [selectedItem, setSelectedItem] = useState(null);
+    const [showDeleteModal, setShowDeleteModal] = useState(false);
+
+    const refreshSyncList = async () => {
+        try {
+            const data = await fetchSyncConfigs();
+            setSyncList(data);
+        } catch (err) {
+            setError("싱크 정보 불러오기 실패");
+        }
+    };
 
     useEffect(() => {
+        refreshSyncList();
         const loadData = async () => {
             try {
                 const data = await fetchSyncConfigs();
@@ -148,6 +161,9 @@ const SyncSearchPage = () => {
                 </button>
                 <button className="icon-btn" onClick={() => setShowUpdateModal(true)}>
                     <FaEdit /> Sync 수정
+                </button>
+                <button className="icon-btn" onClick={() => setShowDeleteModal(true)}>
+                    <MdOutlineDeleteForever /> Sync 삭제
                 </button>
                 <button className="icon-btn" onClick={() => setShowExecuteModal(true)}>
                     <FaRunning /> Sync Run
@@ -247,6 +263,14 @@ const SyncSearchPage = () => {
                 <SyncInfoPage
                     item={selectedItem}
                     onClose={() => setSelectedItem(null)}
+                />
+            )}
+
+            {showDeleteModal && (
+                <SyncDeletePage
+                    open={showDeleteModal}
+                    onClose={() => setShowDeleteModal(false)}
+                    onRefresh={refreshSyncList}
                 />
             )}
         </div>
