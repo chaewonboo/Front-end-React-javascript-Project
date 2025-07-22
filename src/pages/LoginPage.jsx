@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom"; // 페이지 이동을 위한 useNavigate 추가
 import InputField from "../components/InputField"; // InputField 가져오기
 import Button from "../components/Button"; // Button 불러오기
@@ -15,6 +15,7 @@ const LoginPage = () => {
 
     // 로그인 버튼 클릭 이벤트
     const handleLogin = async () => {
+
         const token = await login(username, password);
 
         if (token) {
@@ -25,6 +26,18 @@ const LoginPage = () => {
             alert("로그인 실패! 아이디 또는 비밀번호를 확인하세요.");
         }
     };
+
+    // enter 시 로그인 기능 추가
+    useEffect(() => {
+        const handleKeyDown = (e) => {
+            if (e.key === "Enter") {
+                handleLogin();
+            }
+        };
+
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [username, password]);
 
     return (
         // MainPage Login box 생성
